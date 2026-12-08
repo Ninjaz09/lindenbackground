@@ -41,8 +41,30 @@ const parseJsonBody = async (req) => {
 };
 
 export async function handleContactRequest(req, res) {
+  const gmailUser = (process.env.GMAIL_USER || process.env.gmail_user || 'lindenmacarangcat@gmail.com').trim();
+  const gmailAppPassword = (
+    process.env.GMAIL_APP_PASSWORD ||
+    process.env.gmail_app_password ||
+    ''
+  ).replace(/\s+/g, '');
+  const recipient = (process.env.CONTACT_TO_EMAIL || process.env.contact_to_email || gmailUser).trim();
+  const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+  const web3formsKey = (process.env.WEB3FORMS_ACCESS_KEY || '').trim();
+
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      ok: true,
+      service: 'portfolio-contact',
+      smtpConfigured: Boolean(gmailAppPassword),
+      gmailUser,
+      recipient,
+      hasResendFallback: Boolean(resendApiKey),
+      hasWeb3FormsFallback: Boolean(web3formsKey)
+    });
+  }
+
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ ok: false, error: 'Method not allowed. Use POST.' });
   }
 
@@ -71,12 +93,6 @@ export async function handleContactRequest(req, res) {
     return res.status(400).json({ ok: false, error: 'Please enter a message (10–3000 characters).' });
   }
 
-  const gmailUser = (process.env.GMAIL_USER || 'lindenmacarangcat@gmail.com').trim();
-  const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-  const recipient = (process.env.CONTACT_TO_EMAIL || gmailUser).trim();
-  const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
-  const web3formsKey = (process.env.WEB3FORMS_ACCESS_KEY || '').trim();
-
   const safeTopic = topic || 'Portfolio Inquiry';
   const subject = `[Portfolio] ${safeTopic} — ${name}`;
   const textBody = [
@@ -104,50 +120,66 @@ export async function handleContactRequest(req, res) {
     </div>
   `;
 
-  // 1. Primary: Direct Gmail SMTP via Nodemailer
+  // 1. Primary: Direct Gmail SMTP via Nodemailer (Port 465 SSL -> fallback Port 587 STARTTLS)
   if (gmailAppPassword) {
-    try {
-      const transporter = nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 465,
-        secure: true,
-        connectionTimeout: 8000,
-        greetingTimeout: 8000,
-        socketTimeout: 10000,
-        auth: {
-          user: gmailUser,
-          pass: gmailAppPassword
+    const mailOptions = {
+      from: `"Linden Portfolio Contact" <${gmailUser}>`,
+      to: recipient,
+      replyTo: `"${name.replace(/"/g, '')}" <${email}>`,
+      subject,
+      text: textBody,
+      html: htmlBody
+    };
+
+    const smtpConfigs = [
+      { host: 'smtp.gmail.com', port: 465, secure: true },
+      { host: 'smtp.gmail.com', port: 587, secure: false, requireTLS: true }
+    ];
+
+    let lastError = null;
+    for (const cfg of smtpConfigs) {
+      try {
+        const transporter = nodemailer.createTransport({
+          ...cfg,
+          connectionTimeout: 7000,
+          greetingTimeout: 7000,
+          socketTimeout: 9000,
+          auth: {
+            user: gmailUser,
+            pass: gmailAppPassword
+          }
+        });
+
+        await transporter.sendMail(mailOptions);
+
+        return res.status(200).json({
+          ok: true,
+          delivery: `gmail_smtp_${cfg.port}`,
+          message: `Message delivered directly to ${recipient}.`
+        });
+      } catch (error) {
+        lastError = error;
+        const errCode = error?.code || '';
+        console.error(`Gmail SMTP (${cfg.port}) failed:`, errCode, error?.message || error);
+        if (errCode === 'EAUTH') {
+          break;
         }
-      });
-
-      await transporter.sendMail({
-        from: `"Linden Portfolio Contact" <${gmailUser}>`,
-        to: recipient,
-        replyTo: `"${name.replace(/"/g, '')}" <${email}>`,
-        subject,
-        text: textBody,
-        html: htmlBody
-      });
-
-      return res.status(200).json({
-        ok: true,
-        delivery: 'gmail_smtp',
-        message: `Message delivered directly to ${recipient}.`
-      });
-    } catch (error) {
-      const errCode = error?.code || '';
-      console.error('Gmail SMTP send failed:', errCode, error?.message || error);
-      const userHint =
-        errCode === 'EAUTH'
-          ? 'Gmail SMTP authentication failed—verify GMAIL_USER and a 16-character Google App Password (GMAIL_APP_PASSWORD) in your environment variables. Meanwhile, send immediately via Gmail Web below:'
-          : 'Background SMTP relay is unreachable from this host right now. Send your pre-filled message straight to lindenmacarangcat@gmail.com below:';
-
-      return res.status(502).json({
-        ok: false,
-        reason: 'smtp_auth_or_network_error',
-        error: userHint
-      });
+      }
     }
+
+    const finalCode = lastError?.code || 'UNKNOWN';
+    const finalRespCode = lastError?.responseCode ? ` (${lastError.responseCode})` : '';
+    const userHint =
+      finalCode === 'EAUTH'
+        ? `Gmail rejected login for ${gmailUser}${finalRespCode}. Verify GMAIL_APP_PASSWORD is a valid 16-character Google App Password with 2-Step Verification enabled (and redeploy Vercel after saving env vars). Send immediately via Gmail Web below:`
+        : `Could not reach Gmail SMTP (${finalCode}${finalRespCode}). Meanwhile, send your pre-filled message straight to ${recipient} below:`;
+
+    return res.status(502).json({
+      ok: false,
+      reason: 'smtp_auth_or_network_error',
+      code: finalCode,
+      error: userHint
+    });
   }
 
   // 2. Optional API Relay: Resend

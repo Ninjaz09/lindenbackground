@@ -49,7 +49,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.post('/api/contact', handleContactRequest);
+app.all('/api/contact', handleContactRequest);
 app.post('/api/cv-download', handleCvDownloadRequest);
 
 app.use(express.static(path.join(__dirname, 'public')));

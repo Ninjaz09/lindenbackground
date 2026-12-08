@@ -20,7 +20,7 @@ export function generateProfessionalCvPdf() {
     doc.on('error', (err) => reject(err));
 
     const PAGE_W = 595.28;
-    const MARGIN_X = 44;
+    const MARGIN_X = 42;
     const CONTENT_W = PAGE_W - MARGIN_X * 2;
 
     const COLORS = {
@@ -33,7 +33,13 @@ export function generateProfessionalCvPdf() {
       rule: '#e2e8f0',
       tint: '#f8fafc',
       white: '#ffffff',
-      headerSub: '#cbd5e1'
+      headerSub: '#cbd5e1',
+      headerBlue: '#93c5fd'
+    };
+
+    const measure = (font, size, text, width, lineGap = 0) => {
+      doc.font(font).fontSize(size);
+      return doc.heightOfString(text, { width, lineGap });
     };
 
     const drawSectionHeading = (title, y) => {
@@ -41,238 +47,266 @@ export function generateProfessionalCvPdf() {
         .font('Helvetica-Bold')
         .fontSize(9.5)
         .fillColor(COLORS.accent)
-        .text(title.toUpperCase(), MARGIN_X, y, { characterSpacing: 0.9 });
+        .text(title.toUpperCase(), MARGIN_X, y, { width: CONTENT_W, characterSpacing: 0.8 });
+      const lineY = y + 14;
       doc
-        .moveTo(MARGIN_X, y + 14)
-        .lineTo(PAGE_W - MARGIN_X, y + 14)
+        .moveTo(MARGIN_X, lineY)
+        .lineTo(PAGE_W - MARGIN_X, lineY)
         .lineWidth(0.9)
         .strokeColor(COLORS.rule)
         .stroke();
-      return y + 22;
+      return lineY + 10;
     };
 
     const drawBullet = (lead, text, x, y, width) => {
-      doc.circle(x + 3, y + 4.5, 1.7).fillColor(COLORS.accent).fill();
-      doc
-        .font('Helvetica-Bold')
-        .fontSize(8.8)
-        .fillColor(COLORS.ink)
-        .text(`${lead}: `, x + 11, y, { width: width - 11, continued: true, lineGap: 1.5 })
-        .font('Helvetica')
-        .fillColor(COLORS.body)
-        .text(text, { lineGap: 1.5 });
-      return doc.y + 4;
-    };
+      const textX = x + 11;
+      const textW = width - 11;
+      const fullStr = `${lead}: ${text}`;
+      const textH = measure('Helvetica', 8.6, fullStr, textW, 1.8);
 
-    // =====================================================================
-    // PAGE 1 — EXECUTIVE PROFILE, CORE STACK & LEADERSHIP EXPERIENCE
-    // =====================================================================
-    doc.rect(0, 0, PAGE_W, 120).fillColor(COLORS.navy).fill();
-    doc.rect(0, 120, PAGE_W, 3).fillColor(COLORS.accent).fill();
-
-    // Header Left: Identity
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(20)
-      .fillColor(COLORS.white)
-      .text('ENGR. LINDEN ANDREI MACARANGCAT', MARGIN_X, 26, { width: 345 });
-
-    doc
-      .font('Helvetica')
-      .fontSize(10)
-      .fillColor('#93c5fd')
-      .text(
-        'Head of Cybersecurity Department (Systems Integrator)  ·  Platform Architect  ·  Workflow Automator',
-        MARGIN_X,
-        54,
-        { width: 345, lineGap: 2 }
-      );
-
-    doc
-      .font('Helvetica')
-      .fontSize(8.5)
-      .fillColor(COLORS.headerSub)
-      .text('B.S. Computer Engineering  ·  Philippines (Open to Remote, Hybrid & Onsite)', MARGIN_X, 86, {
-        width: 345
-      });
-
-    // Header Right: Direct Contact
-    doc
-      .font('Helvetica')
-      .fontSize(8.5)
-      .fillColor(COLORS.white)
-      .text('lindenmacarangcat@gmail.com', 392, 30, { width: 159, align: 'right' })
-      .fillColor(COLORS.headerSub)
-      .text('+63 939 427 7310', 392, 44, { width: 159, align: 'right' })
-      .text('linkedin.com/in/linden-andrei', 392, 58, { width: 159, align: 'right' })
-      .text('github.com/Ninjaz09', 392, 72, { width: 159, align: 'right' })
-      .fillColor('#93c5fd')
-      .text('Creator of LINEXA & LINXASEC', 392, 88, { width: 159, align: 'right' });
-
-    let curY = 138;
-
-    // 01. EXECUTIVE SUMMARY
-    curY = drawSectionHeading('Executive Profile', curY);
-    doc
-      .font('Helvetica')
-      .fontSize(9.2)
-      .fillColor(COLORS.body)
-      .text(
-        'Computer Engineering graduate and client-facing Head of the Cybersecurity Department at a Systems Integrator company. Bridges executive security advisory across software and hardware defense (EPP, EDR, XDR, Next-Gen Firewalls, VLAN segmentation) with hands-on software engineering and automation. Creator of multi-organization platforms LINEXA (GRC, Privacy & FAIR financial risk modeling) and LINXASEC (SAST + DAST application security & architecture intelligence) deployable in cloud and on-premises environments. Invited university resource speaker educating engineering cohorts on rising AI risks.',
-        MARGIN_X,
-        curY,
-        { width: CONTENT_W, lineGap: 2.3 }
-      );
-    curY = doc.y + 14;
-
-    // 02. CORE CAPABILITIES MATRIX (3 COLUMNS)
-    curY = drawSectionHeading('Core Capabilities & Technical Stack', curY);
-    const colGap = 12;
-    const colW = (CONTENT_W - colGap * 2) / 3;
-    const cols = [
-      {
-        title: 'Defense & Infrastructure',
-        items: 'EPP, EDR & XDR (CrowdStrike, Bitdefender, SEQRITE, eScan)\nNext-Gen Firewalls (NGFW), IPS/IDS\nVLAN Segmentation & On-Prem Hardening\nSAST + DAST Application Security'
-      },
-      {
-        title: 'GRC, Privacy & Risk Modeling',
-        items: 'ISO/IEC 27001:2022 & NIST CSF 2.0\nPhilippine DPA (RA 10173), GDPR, HIPAA\nFAIR Quantitative Risk (Expected Annual Loss)\nExecutive Audit Evidence & Gap Remediation'
-      },
-      {
-        title: 'Build, Integration & Automation',
-        items: 'Multi-Org Web Platforms (Cloud & On-Prem)\nOdoo Multi-Company ERP & Telavi (SIP/API)\nBotSailor AI Agent, Messenger & Web Chat\nClinical Healthcare UAT & AWS/Cloudflare'
-      }
-    ];
-
-    const boxTop = curY;
-    const boxH = 86;
-    cols.forEach((col, i) => {
-      const x = MARGIN_X + i * (colW + colGap);
-      doc.rect(x, boxTop, colW, boxH).fillColor(COLORS.tint).fill();
-      doc.rect(x, boxTop, colW, boxH).lineWidth(0.7).strokeColor(COLORS.rule).stroke();
+      doc.circle(x + 3.2, y + 4.8, 1.7).fillColor(COLORS.accent).fill();
       doc
         .font('Helvetica-Bold')
         .fontSize(8.6)
-        .fillColor(COLORS.navy)
-        .text(col.title, x + 10, boxTop + 9, { width: colW - 20 });
-      doc
+        .fillColor(COLORS.ink)
+        .text(`${lead}: `, textX, y, { width: textW, continued: true, lineGap: 1.8 })
         .font('Helvetica')
-        .fontSize(7.9)
         .fillColor(COLORS.body)
-        .text(col.items, x + 10, boxTop + 23, { width: colW - 20, lineGap: 2.2 });
+        .text(text, { width: textW, lineGap: 1.8 });
+
+      return y + Math.max(textH, doc.y - y) + 4;
+    };
+
+    const drawRoleBlock = (roleTitle, orgText, tagText, bullets, startY) => {
+      let y = startY;
+      const leftW = CONTENT_W - 150;
+      const headerStr = `${roleTitle}  —  ${orgText}`;
+      const headerH = measure('Helvetica-Bold', 9.6, headerStr, leftW, 1.5);
+
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(8)
+        .fillColor(COLORS.accent)
+        .text(tagText, MARGIN_X + leftW + 8, y + 1.5, { width: 142, align: 'right' });
+
+      doc
+        .font('Helvetica-Bold')
+        .fontSize(9.6)
+        .fillColor(COLORS.navy)
+        .text(`${roleTitle} `, MARGIN_X, y, { width: leftW, continued: true, lineGap: 1.5 })
+        .font('Helvetica')
+        .fontSize(9)
+        .fillColor(COLORS.muted)
+        .text(`— ${orgText}`, { width: leftW, lineGap: 1.5 });
+
+      y = y + Math.max(headerH, doc.y - y) + 5;
+      for (const [lead, desc] of bullets) {
+        y = drawBullet(lead, desc, MARGIN_X, y, CONTENT_W);
+      }
+      return y + 7;
+    };
+
+    // =====================================================================
+    // PAGE 1 — DYNAMIC HEADER, PROFILE, CAPABILITIES MATRIX & EXPERIENCE
+    // =====================================================================
+    const leftW = 342;
+    const rightX = MARGIN_X + leftW + 14;
+    const rightW = CONTENT_W - leftW - 14;
+
+    const nameText = 'ENGR. LINDEN ANDREI MACARANGCAT';
+    const roleSubText = 'Head of Cybersecurity Department (Systems Integrator)  ·  Platform Architect  ·  Automator';
+    const metaSubText = 'B.S. Computer Engineering  ·  Philippines (Open to Remote, Hybrid & Onsite)';
+
+    const nameH = measure('Helvetica-Bold', 17.5, nameText, leftW, 1.5);
+    const subH = measure('Helvetica', 9.4, roleSubText, leftW, 2);
+    const metaH = measure('Helvetica', 8.3, metaSubText, leftW, 1.5);
+    const leftTotalH = 24 + nameH + 5 + subH + 6 + metaH;
+
+    const rightLines = [
+      { text: 'lindenmacarangcat@gmail.com', color: COLORS.white, font: 'Helvetica-Bold' },
+      { text: '+63 939 427 7310', color: COLORS.headerSub, font: 'Helvetica' },
+      { text: 'linkedin.com/in/linden-andrei', color: COLORS.headerSub, font: 'Helvetica' },
+      { text: 'github.com/Ninjaz09', color: COLORS.headerSub, font: 'Helvetica' },
+      { text: 'Creator of LINEXA & LINXASEC', color: COLORS.headerBlue, font: 'Helvetica-Bold' }
+    ];
+    const rightTotalH = 26 + rightLines.length * 14;
+    const headerH = Math.max(leftTotalH, rightTotalH) + 20;
+
+    // Header Background & Bottom Rule
+    doc.rect(0, 0, PAGE_W, headerH).fillColor(COLORS.navy).fill();
+    doc.rect(0, headerH, PAGE_W, 3).fillColor(COLORS.accent).fill();
+
+    // Draw Left Column Header Text Using Measured Coordinates
+    let hy = 24;
+    doc.font('Helvetica-Bold').fontSize(17.5).fillColor(COLORS.white).text(nameText, MARGIN_X, hy, {
+      width: leftW,
+      lineGap: 1.5
     });
-    curY = boxTop + boxH + 16;
+    hy += nameH + 5;
+    doc.font('Helvetica').fontSize(9.4).fillColor(COLORS.headerBlue).text(roleSubText, MARGIN_X, hy, {
+      width: leftW,
+      lineGap: 2
+    });
+    hy += subH + 6;
+    doc.font('Helvetica').fontSize(8.3).fillColor(COLORS.headerSub).text(metaSubText, MARGIN_X, hy, {
+      width: leftW,
+      lineGap: 1.5
+    });
+
+    // Draw Right Column Contact Lines
+    let ry = 26;
+    for (const item of rightLines) {
+      doc.font(item.font).fontSize(8.4).fillColor(item.color).text(item.text, rightX, ry, {
+        width: rightW,
+        align: 'right'
+      });
+      ry += 14;
+    }
+
+    let curY = headerH + 18;
+
+    // 01. EXECUTIVE PROFILE
+    curY = drawSectionHeading('Executive Profile', curY);
+    const profileText =
+      'Computer Engineering graduate and client-facing Head of the Cybersecurity Department at a Systems Integrator company. Combines executive security advisory across software and hardware defense (EPP, EDR, XDR, Next-Gen Firewalls, VLAN segmentation) with full-stack platform engineering and workflow automation. Creator of multi-organization platforms LINEXA (GRC, Privacy & FAIR financial risk modeling) and LINXASEC (SAST + DAST application security & architecture intelligence) deployable in cloud and on-premises environments. Invited university resource speaker educating engineering cohorts on rising AI risks.';
+    const profileH = measure('Helvetica', 8.9, profileText, CONTENT_W, 2.1);
+    doc.font('Helvetica').fontSize(8.9).fillColor(COLORS.body).text(profileText, MARGIN_X, curY, {
+      width: CONTENT_W,
+      lineGap: 2.1
+    });
+    curY += profileH + 14;
+
+    // 02. CORE CAPABILITIES MATRIX (3 COLUMNS — MEASURED DYNAMICALLY)
+    curY = drawSectionHeading('Core Capabilities & Technical Stack', curY);
+    const colGap = 10;
+    const colW = (CONTENT_W - colGap * 2) / 3;
+    const innerPadX = 9;
+    const innerW = colW - innerPadX * 2;
+    const cols = [
+      {
+        title: 'Defense & Infrastructure',
+        bullets: [
+          'EPP, EDR & XDR (CrowdStrike, Bitdefender, SEQRITE, eScan)',
+          'Next-Gen Firewalls (NGFW), IPS/IDS',
+          'VLAN Segmentation & On-Prem Hardening',
+          'SAST + DAST Application Security'
+        ]
+      },
+      {
+        title: 'GRC, Privacy & Risk',
+        bullets: [
+          'ISO/IEC 27001:2022 & NIST CSF 2.0',
+          'Philippine DPA (RA 10173), GDPR, HIPAA',
+          'FAIR Quantitative Risk (EAL Projections)',
+          'Executive Audit Evidence & Remediation'
+        ]
+      },
+      {
+        title: 'Build & Automation',
+        bullets: [
+          'Multi-Org SaaS & On-Prem Platforms',
+          'Odoo Multi-Company ERP & Telavi (SIP/API)',
+          'BotSailor AI Agent, Messenger & Web Chat',
+          'Clinical Healthcare UAT & AWS/Cloudflare'
+        ]
+      }
+    ];
+
+    const boxHeights = cols.map((col) => {
+      const titleH = measure('Helvetica-Bold', 8.5, col.title, innerW, 1);
+      let itemsH = 0;
+      for (const b of col.bullets) {
+        itemsH += measure('Helvetica', 7.8, `• ${b}`, innerW, 1.4) + 3;
+      }
+      return 10 + titleH + 5 + itemsH + 7;
+    });
+    const maxBoxH = Math.max(...boxHeights);
+    const boxTop = curY;
+
+    cols.forEach((col, i) => {
+      const bx = MARGIN_X + i * (colW + colGap);
+      doc.rect(bx, boxTop, colW, maxBoxH).fillColor(COLORS.tint).fill();
+      doc.rect(bx, boxTop, colW, maxBoxH).lineWidth(0.7).strokeColor(COLORS.rule).stroke();
+
+      let iy = boxTop + 10;
+      doc.font('Helvetica-Bold').fontSize(8.5).fillColor(COLORS.navy).text(col.title, bx + innerPadX, iy, {
+        width: innerW
+      });
+      iy += measure('Helvetica-Bold', 8.5, col.title, innerW, 1) + 5;
+
+      for (const line of col.bullets) {
+        const lineStr = `• ${line}`;
+        const lh = measure('Helvetica', 7.8, lineStr, innerW, 1.4);
+        doc.font('Helvetica').fontSize(7.8).fillColor(COLORS.body).text(lineStr, bx + innerPadX, iy, {
+          width: innerW,
+          lineGap: 1.4
+        });
+        iy += lh + 3;
+      }
+    });
+
+    curY = boxTop + maxBoxH + 16;
 
     // 03. PROFESSIONAL EXPERIENCE
     curY = drawSectionHeading('Leadership & Engineering Experience', curY);
 
-    // Role 1
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(10)
-      .fillColor(COLORS.navy)
-      .text('Head of Cybersecurity Department', MARGIN_X, curY, { continued: true })
-      .font('Helvetica')
-      .fontSize(9.2)
-      .fillColor(COLORS.muted)
-      .text('  —  Systems Integrator Company');
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(8.2)
-      .fillColor(COLORS.accent)
-      .text('Current  ·  Client-Facing Leadership', MARGIN_X, curY + 1, { width: CONTENT_W, align: 'right' });
-    curY += 16;
-    curY = drawBullet(
-      'Executive & Client Advisory',
-      'Lead client-facing discovery and security strategy briefings across organizations, translating technical vulnerabilities and regulatory pressure into budget-aligned software and hardware roadmaps.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
+    curY = drawRoleBlock(
+      'Head of Cybersecurity Department',
+      'Systems Integrator Company',
+      'Current · Client-Facing',
+      [
+        [
+          'Executive & Client Advisory',
+          'Lead client-facing discovery and security strategy briefings across organizations, translating technical risks and regulatory pressure into budget-aligned software and hardware roadmaps.'
+        ],
+        [
+          'Software Defense Architecture',
+          'Evaluate, architect, and guide rollouts of EPP, EDR, and XDR platforms (CrowdStrike, Bitdefender, SEQRITE, eScan) to contain ransomware and behavioral threats.'
+        ],
+        [
+          'Hardware & Network Perimeter',
+          'Design Next-Gen Firewall (NGFW) policies, IPS/IDS enforcement, server isolation, and VLAN segmentation across multi-branch and on-premises environments.'
+        ]
+      ],
+      curY
     );
-    curY = drawBullet(
-      'Software Defense Architecture',
-      'Evaluate, architect, and guide enterprise rollouts of EPP, EDR, and XDR platforms (CrowdStrike, Bitdefender, SEQRITE, eScan) to contain ransomware and behavioral threats.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
-    );
-    curY = drawBullet(
-      'Hardware & Network Perimeter',
-      'Design Next-Gen Firewall (NGFW) policies, IPS/IDS enforcement, server isolation, and VLAN segmentation across multi-branch and on-premises environments.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
-    );
-    curY += 7;
 
-    // Role 2
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(10)
-      .fillColor(COLORS.navy)
-      .text('Creator & Principal Architect', MARGIN_X, curY, { continued: true })
-      .font('Helvetica')
-      .fontSize(9.2)
-      .fillColor(COLORS.muted)
-      .text('  —  LINEXA & LINXASEC by LINEXA');
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(8.2)
-      .fillColor(COLORS.accent)
-      .text('Multi-Org SaaS & On-Prem', MARGIN_X, curY + 1, { width: CONTENT_W, align: 'right' });
-    curY += 16;
-    curY = drawBullet(
-      'LINEXA (GRC, Privacy & FAIR Risk)',
-      'Built a multi-organization governance platform unifying ISO/IEC 27001:2022, NIST CSF 2.0, Philippine DPA (RA 10173), GDPR, HIPAA, and FAIR Expected Annual Loss (EAL) 3-year projections.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
+    curY = drawRoleBlock(
+      'Creator & Principal Architect',
+      'LINEXA & LINXASEC by LINEXA',
+      'Multi-Org SaaS & On-Prem',
+      [
+        [
+          'LINEXA (GRC, Privacy & FAIR Risk)',
+          'Built a multi-organization governance platform unifying ISO/IEC 27001:2022, NIST CSF 2.0, Philippine DPA (RA 10173), GDPR, HIPAA, and FAIR Expected Annual Loss (EAL) 3-year projections.'
+        ],
+        [
+          'LINXASEC (SAST + DAST AppSec)',
+          'Engineered an application security platform combining built-in SAST source/taint scanning with active DAST runtime testing, interactive Mind Maps, 35-page executive reports, and copy-ready AI remediation prompts.'
+        ]
+      ],
+      curY
     );
-    curY = drawBullet(
-      'LINXASEC (SAST + DAST AppSec)',
-      'Engineered an application security platform combining built-in SAST source/taint scanning with active DAST runtime testing, interactive Mind Maps, 35-page executive reports, and copy-ready AI remediation prompts.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
-    );
-    curY += 7;
 
-    // Role 3
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(10)
-      .fillColor(COLORS.navy)
-      .text('Systems Integrator, Automation & Security Specialist', MARGIN_X, curY, { continued: true })
-      .font('Helvetica')
-      .fontSize(9.2)
-      .fillColor(COLORS.muted)
-      .text('  —  Healthcare, ERP & Banking Delivery');
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(8.2)
-      .fillColor(COLORS.accent)
-      .text('Cross-Industry Output', MARGIN_X, curY + 1, { width: CONTENT_W, align: 'right' });
-    curY += 16;
-    curY = drawBullet(
-      'Healthcare Privacy & UAT (KlinikaHub)',
-      'Executed security validation, role-based access verification, and full clinical/pharmacy/laboratory UAT aligned with Philippine Data Privacy Act (RA 10173).',
-      MARGIN_X,
-      curY,
-      CONTENT_W
-    );
-    curY = drawBullet(
-      'ERP, Telephony & AI Automation',
-      'Evaluated multi-company Odoo + Telavi telephony (SIP, WebSockets, REST API) integration; built BotSailor AI Agents, Messenger chatflows, and embedded webpage chatboxes.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
-    );
-    curY = drawBullet(
-      'Banking User Enablement',
-      'Authored bank mobile and core banking operational training guides to reduce human-error friction during user rollout.',
-      MARGIN_X,
-      curY,
-      CONTENT_W
+    curY = drawRoleBlock(
+      'Systems Integrator, Automation & Security Specialist',
+      'Healthcare, ERP & Banking',
+      'Cross-Industry Output',
+      [
+        [
+          'Healthcare Privacy & UAT (KlinikaHub)',
+          'Executed security validation, role-based access verification, and full clinical, lab, and pharmacy UAT aligned with Philippine Data Privacy Act (RA 10173).'
+        ],
+        [
+          'ERP, Telephony & AI Automation',
+          'Evaluated multi-company Odoo + Telavi telephony (SIP, WebSockets, REST API) integration; built BotSailor AI Agents, Messenger chatflows, and webpage chatboxes.'
+        ],
+        [
+          'Banking User Enablement',
+          'Authored bank mobile and core banking operational training guides to strengthen user readiness and reduce operational friction.'
+        ]
+      ],
+      curY
     );
 
     // =====================================================================
@@ -284,51 +318,55 @@ export function generateProfessionalCvPdf() {
       .font('Helvetica-Bold')
       .fontSize(8.5)
       .fillColor(COLORS.white)
-      .text('ENGR. LINDEN ANDREI MACARANGCAT  ·  CURRICULUM VITAE', MARGIN_X, 16)
+      .text('ENGR. LINDEN ANDREI MACARANGCAT  ·  CURRICULUM VITAE', MARGIN_X, 16, { width: 380 })
       .font('Helvetica')
       .fillColor(COLORS.headerSub)
       .text('Page 2 of 2', MARGIN_X, 16, { width: CONTENT_W, align: 'right' });
 
-    curY = 64;
+    curY = 62;
 
-    // 04. SPEAKING & AI SECURITY AWARENESS LEADERSHIP
+    // 04. SPEAKING & AI SECURITY AWARENESS LEADERSHIP (DYNAMIC CARD HEIGHT)
     curY = drawSectionHeading('Speaking & Security Awareness Leadership', curY);
-    doc.rect(MARGIN_X, curY, CONTENT_W, 92).fillColor(COLORS.tint).fill();
-    doc.rect(MARGIN_X, curY, 3, 92).fillColor(COLORS.crimson).fill();
-    doc.rect(MARGIN_X, curY, CONTENT_W, 92).lineWidth(0.7).strokeColor(COLORS.rule).stroke();
 
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(10)
-      .fillColor(COLORS.navy)
-      .text(
-        'Invited Resource Speaker — University of Cebu (Lapu-Lapu & Mandaue), College of Engineering',
-        MARGIN_X + 14,
-        curY + 11,
-        { width: CONTENT_W - 28 }
-      );
-    doc
-      .font('Helvetica-Bold')
-      .fontSize(8.5)
-      .fillColor(COLORS.accent)
-      .text(
-        'Seminar: "AI in Action: Transforming Technology Through Intelligent Systems"  |  Nov 14, 2026 (1:00 PM – 4:00 PM) · CSS Lab, 9th Floor CBE Bldg',
-        MARGIN_X + 14,
-        curY + 26,
-        { width: CONTENT_W - 28 }
-      );
-    doc
-      .font('Helvetica')
-      .fontSize(8.8)
-      .fillColor(COLORS.body)
-      .text(
-        '• Key Theme — "Before you build anything, learn to protect everything": Guided engineering students through security-by-design habits amidst the rapid rise of AI-generated software and AI-driven cyber threats.\n• Real-World Risk Education: Demonstrated how unprotected data flows, hardcoded credentials, missing backend authorization, and shadow AI exposure endanger users and future production systems.',
-        MARGIN_X + 14,
-        curY + 42,
-        { width: CONTENT_W - 28, lineGap: 2 }
-      );
+    const spPadX = 14;
+    const spW = CONTENT_W - spPadX * 2;
+    const spTitle = 'Invited Resource Speaker — University of Cebu (Lapu-Lapu & Mandaue), College of Engineering';
+    const spMeta = 'Seminar: "AI in Action: Transforming Technology Through Intelligent Systems"  |  Nov 14, 2026 (1:00 PM – 4:00 PM)  |  CSS Lab, 9th Floor CBE Building';
+    const spBullet1 = 'Key Theme — "Before you build anything, learn to protect everything": Guided engineering students through security-by-design habits amidst rising AI-generated software risks.';
+    const spBullet2 = 'Real-World Threat Education: Demonstrated how unprotected data flows, exposed credentials, missing backend authorization, and shadow AI leaks endanger systems.';
 
-    curY += 108;
+    const spTitleH = measure('Helvetica-Bold', 9.8, spTitle, spW, 1.5);
+    const spMetaH = measure('Helvetica-Bold', 8.2, spMeta, spW, 1.6);
+    const spB1H = measure('Helvetica', 8.6, `• ${spBullet1}`, spW, 1.8);
+    const spB2H = measure('Helvetica', 8.6, `• ${spBullet2}`, spW, 1.8);
+    const spCardH = 12 + spTitleH + 4 + spMetaH + 8 + spB1H + 4 + spB2H + 12;
+
+    doc.rect(MARGIN_X, curY, CONTENT_W, spCardH).fillColor(COLORS.tint).fill();
+    doc.rect(MARGIN_X, curY, 3, spCardH).fillColor(COLORS.crimson).fill();
+    doc.rect(MARGIN_X, curY, CONTENT_W, spCardH).lineWidth(0.7).strokeColor(COLORS.rule).stroke();
+
+    let spy = curY + 12;
+    doc.font('Helvetica-Bold').fontSize(9.8).fillColor(COLORS.navy).text(spTitle, MARGIN_X + spPadX, spy, {
+      width: spW,
+      lineGap: 1.5
+    });
+    spy += spTitleH + 4;
+    doc.font('Helvetica-Bold').fontSize(8.2).fillColor(COLORS.accent).text(spMeta, MARGIN_X + spPadX, spy, {
+      width: spW,
+      lineGap: 1.6
+    });
+    spy += spMetaH + 8;
+    doc.font('Helvetica').fontSize(8.6).fillColor(COLORS.body).text(`• ${spBullet1}`, MARGIN_X + spPadX, spy, {
+      width: spW,
+      lineGap: 1.8
+    });
+    spy += spB1H + 4;
+    doc.font('Helvetica').fontSize(8.6).fillColor(COLORS.body).text(`• ${spBullet2}`, MARGIN_X + spPadX, spy, {
+      width: spW,
+      lineGap: 1.8
+    });
+
+    curY += spCardH + 18;
 
     // 05. VERIFIED TECHNICAL OUTPUTS & DELIVERABLES
     curY = drawSectionHeading('Selected Verified Outputs & Deliverables', curY);
@@ -353,7 +391,7 @@ export function generateProfessionalCvPdf() {
       curY,
       CONTENT_W
     );
-    curY += 10;
+    curY += 12;
 
     // 06. EDUCATION & CERTIFICATIONS
     curY = drawSectionHeading('Education, Certifications & Recognition', curY);
@@ -365,21 +403,21 @@ export function generateProfessionalCvPdf() {
       ['Ongoing Executive Development', 'ISO/IEC 27001 & GRC Implementation Training  ·  CompTIA Security+ Preparation']
     ];
 
-    eduItems.forEach(([title, detail]) => {
-      doc
-        .font('Helvetica-Bold')
-        .fontSize(9.1)
-        .fillColor(COLORS.navy)
-        .text(title, MARGIN_X, curY);
-      doc
-        .font('Helvetica')
-        .fontSize(8.5)
-        .fillColor(COLORS.body)
-        .text(detail, MARGIN_X, curY + 12, { width: CONTENT_W });
-      curY = doc.y + 8;
-    });
+    for (const [title, detail] of eduItems) {
+      const th = measure('Helvetica-Bold', 9.1, title, CONTENT_W, 1.2);
+      const dh = measure('Helvetica', 8.5, detail, CONTENT_W, 1.4);
+      doc.font('Helvetica-Bold').fontSize(9.1).fillColor(COLORS.navy).text(title, MARGIN_X, curY, {
+        width: CONTENT_W,
+        lineGap: 1.2
+      });
+      doc.font('Helvetica').fontSize(8.5).fillColor(COLORS.body).text(detail, MARGIN_X, curY + th + 1.5, {
+        width: CONTENT_W,
+        lineGap: 1.4
+      });
+      curY += th + 1.5 + dh + 9;
+    }
 
-    // Bottom Confidentiality / Verification Footnote
+    // Bottom Footnote
     doc
       .moveTo(MARGIN_X, 790)
       .lineTo(PAGE_W - MARGIN_X, 790)

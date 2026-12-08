@@ -1464,7 +1464,7 @@ Required Changes:
 
                 setFormStatus(
                     'is-error',
-                    apiData.error || 'Could not deliver via background SMTP right now. Use Gmail Web or your mail app below:',
+                    apiData.error || `Server relay returned HTTP ${apiRes.status}. Use Gmail Web or your mail app below to send immediately:`,
                     composeLinks
                 );
             } catch {
@@ -1564,7 +1564,7 @@ Required Changes:
     }
 
     // ======================================================================
-    // 16. Password-Protected Executive CV PDF Download Gate
+    // 16. Password-Protected Executive CV Gate (View First, Download Option)
     // ======================================================================
     const cvDownloadDialog = document.getElementById('cv-download-dialog');
     const cvDownloadForm = document.getElementById('cv-download-form');
@@ -1574,6 +1574,20 @@ Required Changes:
     const cvDownloadSubmitLabel = document.getElementById('cv-download-submit-label');
     const cvDownloadStatus = document.getElementById('cv-download-status');
     const cvRequestAccessBtn = document.getElementById('cv-request-access-btn');
+
+    const cvViewerDialog = document.getElementById('cv-viewer-dialog');
+    const cvViewerIframe = document.getElementById('cv-viewer-iframe');
+    const cvViewerDownloadLink = document.getElementById('cv-viewer-download-link');
+    let activeCvBlobUrl = '';
+
+    const releaseCvBlob = () => {
+        if (cvViewerIframe) cvViewerIframe.src = 'about:blank';
+        if (cvViewerDownloadLink) cvViewerDownloadLink.href = '#';
+        if (activeCvBlobUrl) {
+            URL.revokeObjectURL(activeCvBlobUrl);
+            activeCvBlobUrl = '';
+        }
+    };
 
     const setCvDownloadStatus = (variant, message) => {
         if (!cvDownloadStatus) return;
@@ -1617,6 +1631,15 @@ Required Changes:
         });
     }
 
+    if (cvViewerDialog) {
+        cvViewerDialog.addEventListener('close', releaseCvBlob);
+        cvViewerDialog.addEventListener('click', (event) => {
+            if (event.target === cvViewerDialog && cvViewerDialog.open) {
+                cvViewerDialog.close();
+            }
+        });
+    }
+
     if (cvPasswordToggle && cvPasswordInput) {
         cvPasswordToggle.addEventListener('click', () => {
             const revealing = cvPasswordInput.type === 'password';
@@ -1634,7 +1657,7 @@ Required Changes:
             }
             const msgBox = document.getElementById('contact-message');
             if (msgBox && !msgBox.value.trim()) {
-                msgBox.value = 'Hello Engr. Linden, could I request the password to download your PDF Curriculum Vitae?';
+                msgBox.value = 'Hello Engr. Linden, could I request the password to view and download your PDF Curriculum Vitae?';
             }
             const contactSection = document.getElementById('contact');
             if (contactSection) {
@@ -1675,7 +1698,7 @@ Required Changes:
                     const errData = await response.json().catch(() => ({}));
                     setCvDownloadStatus(
                         'is-error',
-                        errData.error || 'Incorrect password. CV download remains locked.'
+                        errData.error || 'Incorrect password. CV access remains locked.'
                     );
                     if (cvPasswordInput) {
                         cvPasswordInput.focus();
@@ -1685,20 +1708,25 @@ Required Changes:
                 }
 
                 const pdfBlob = await response.blob();
-                const blobUrl = URL.createObjectURL(pdfBlob);
-                const anchor = document.createElement('a');
-                anchor.href = blobUrl;
-                anchor.download = 'Engr-Linden-Andrei-Macarangcat-CV.pdf';
-                document.body.appendChild(anchor);
-                anchor.click();
-                anchor.remove();
-                window.setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+                releaseCvBlob();
+                activeCvBlobUrl = URL.createObjectURL(pdfBlob);
 
                 if (cvPasswordInput) cvPasswordInput.value = '';
-                setCvDownloadStatus(
-                    'is-success',
-                    'Authorized. Your Executive CV (PDF) download has started.'
-                );
+                setCvDownloadStatus('', '');
+
+                if (cvDownloadDialog && cvDownloadDialog.open) {
+                    cvDownloadDialog.close();
+                }
+
+                if (cvViewerIframe) {
+                    cvViewerIframe.src = activeCvBlobUrl;
+                }
+                if (cvViewerDownloadLink) {
+                    cvViewerDownloadLink.href = activeCvBlobUrl;
+                }
+                if (cvViewerDialog && typeof cvViewerDialog.showModal === 'function') {
+                    cvViewerDialog.showModal();
+                }
             } catch {
                 setCvDownloadStatus(
                     'is-error',
@@ -1706,7 +1734,7 @@ Required Changes:
                 );
             } finally {
                 if (cvDownloadSubmit) cvDownloadSubmit.disabled = false;
-                if (cvDownloadSubmitLabel) cvDownloadSubmitLabel.textContent = 'Unlock & Download PDF';
+                if (cvDownloadSubmitLabel) cvDownloadSubmitLabel.textContent = 'Unlock & View CV';
             }
         });
     }

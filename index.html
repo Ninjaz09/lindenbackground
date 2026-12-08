@@ -126,7 +126,7 @@
                         <p class="recruiter-summary-line"><strong>Philippines · Open to Remote, Hybrid &amp; Onsite</strong> · B.S. Computer Engineering · Target Roles: Cybersecurity Lead / Head of Cyber, Solutions Architect, GRC &amp; AppSec Lead</p>
                     </div>
                     <div class="recruiter-actions">
-                        <button type="button" class="btn btn-primary btn-sm" data-open-cv-download>Download CV (PDF · Locked)</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-open-cv-download>Protected CV (PDF · Locked)</button>
                         <button type="button" class="btn btn-ghost btn-sm" id="open-cv-brief-btn">Open Executive CV Brief</button>
                         <button type="button" class="btn btn-ghost btn-sm" id="copy-ats-btn">Copy ATS Summary</button>
                     </div>
@@ -215,8 +215,8 @@
                         </div>
                     </div>
                     <div class="experience-actions-bar">
-                        <button type="button" class="btn btn-primary btn-sm" data-open-cv-download>Download Protected CV (PDF)</button>
-                        <button type="button" class="btn btn-ghost btn-sm" data-open-cv-brief>View Printable CV Brief</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-open-cv-download>View / Download Protected CV (PDF)</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-open-cv-brief>View Summary Brief</button>
                     </div>
                 </div>
 
@@ -1170,11 +1170,11 @@
 
                     <div class="journal-actions-panel surface-card">
                         <h3>Recruiter Documents &amp; Security Demo</h3>
-                        <p>Authorized recruiters can unlock and download the formatted 2-page PDF CV using the access password, preview the summary brief, or test the browser-only awareness simulation.</p>
+                        <p>Authorized recruiters can enter the password to preview the formatted 2-page PDF CV first (with an option to download), view the summary brief, or test the awareness demo.</p>
                         <div class="journal-btn-stack">
                             <button type="button" class="btn btn-primary" data-open-cv-download>
                                 <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                                <span>Download Protected CV (PDF)</span>
+                                <span>Unlock &amp; View Protected CV (PDF)</span>
                             </button>
                             <button type="button" class="btn btn-ghost" data-open-cv-brief>
                                 <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
@@ -1609,7 +1609,7 @@
                         </div>
                     </div>
                     <div class="cv-header-actions">
-                        <button type="button" class="btn btn-primary btn-sm" data-open-cv-download data-cv-close>Download Protected PDF</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-open-cv-download data-cv-close>Unlock &amp; View PDF</button>
                         <button type="button" class="btn btn-ghost btn-sm" id="cv-copy-btn">Copy ATS Summary</button>
                     </div>
                 </div>
@@ -1674,14 +1674,14 @@
             </div>
 
             <div class="modal-footer" style="margin-top: 22px;">
-                <button type="button" class="btn btn-primary" data-open-cv-download data-cv-close>Download Protected PDF</button>
+                <button type="button" class="btn btn-primary" data-open-cv-download data-cv-close>Unlock &amp; View PDF</button>
                 <a href="mailto:lindenmacarangcat@gmail.com?subject=Interview%20%2F%20Role%20Opportunity" class="btn btn-ghost">Invite to Interview</a>
                 <button type="button" class="btn btn-ghost" data-cv-close>Close</button>
             </div>
         </div>
     </dialog>
 
-    <!-- Password-Protected CV PDF Download Gate -->
+    <!-- Password-Protected CV Access Gate (Opens Preview First, Then Download) -->
     <dialog id="cv-download-dialog" class="modal-dialog cv-download-dialog" aria-labelledby="cv-download-title">
         <div class="modal-content">
             <div class="modal-header">
@@ -1689,11 +1689,11 @@
                     <i class="fa-solid fa-lock" aria-hidden="true"></i>
                     Protected Document Access
                 </span>
-                <button type="button" class="modal-close" data-close-dialog="cv-download-dialog" aria-label="Close CV download modal">&times;</button>
+                <button type="button" class="modal-close" data-close-dialog="cv-download-dialog" aria-label="Close CV access modal">&times;</button>
             </div>
 
-            <h2 id="cv-download-title">Download Executive CV (PDF)</h2>
-            <p class="modal-lead">Enter the access password to verify authorization and download the printable 2-page Executive Curriculum Vitae of <strong>Engr. Linden Andrei Macarangcat</strong>.</p>
+            <h2 id="cv-download-title">Unlock Executive CV (PDF)</h2>
+            <p class="modal-lead">Enter the access password to unlock and preview the 2-page Executive Curriculum Vitae of <strong>Engr. Linden Andrei Macarangcat</strong> before choosing to download.</p>
 
             <form id="cv-download-form" class="cv-download-form" novalidate>
                 <div class="form-field">
@@ -1706,7 +1706,7 @@
                             name="password"
                             required
                             autocomplete="off"
-                            placeholder="Enter CV download password"
+                            placeholder="Enter CV access password"
                         >
                         <button type="button" class="cv-password-toggle" id="cv-password-toggle" aria-label="Show password">Show</button>
                     </div>
@@ -1714,8 +1714,8 @@
 
                 <div class="form-actions-row">
                     <button type="submit" class="btn btn-primary" id="cv-download-submit">
-                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-                        <span id="cv-download-submit-label">Unlock &amp; Download PDF</span>
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                        <span id="cv-download-submit-label">Unlock &amp; View CV</span>
                     </button>
                     <button type="button" class="btn btn-ghost" data-close-dialog="cv-download-dialog">Cancel</button>
                 </div>
@@ -1727,6 +1727,36 @@
                 <span>Recruiter or hiring manager without the password?</span>
                 <button type="button" class="cv-request-link" id="cv-request-access-btn">Request Access via Direct Message</button>
             </div>
+        </div>
+    </dialog>
+
+    <!-- Verified CV PDF Viewer Modal (View First, Explicit Download Option) -->
+    <dialog id="cv-viewer-dialog" class="modal-dialog report-dialog" aria-labelledby="cv-viewer-title">
+        <div class="report-dialog-shell">
+            <div class="platform-modal-topbar">
+                <div class="platform-modal-heading">
+                    <span class="modal-kicker">Authorized CV Preview · 2-Page Printable PDF</span>
+                    <h2 id="cv-viewer-title">Engr. Linden Andrei Macarangcat — Curriculum Vitae</h2>
+                </div>
+                <div class="platform-modal-controls">
+                    <a
+                        id="cv-viewer-download-link"
+                        href="#"
+                        download="Engr-Linden-Andrei-Macarangcat-CV.pdf"
+                        class="btn btn-primary btn-sm"
+                    >
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                        <span>Download PDF</span>
+                    </a>
+                    <button type="button" class="modal-close" data-close-dialog="cv-viewer-dialog" aria-label="Close CV preview">&times;</button>
+                </div>
+            </div>
+            <iframe
+                id="cv-viewer-iframe"
+                class="report-iframe"
+                src="about:blank"
+                title="Executive Curriculum Vitae Preview"
+            ></iframe>
         </div>
     </dialog>
 

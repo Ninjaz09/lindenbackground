@@ -97,7 +97,7 @@ export async function handleCvDownloadRequest(req, res) {
   try {
     const pdfBuffer = await generateProfessionalCvPdf();
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', 'attachment; filename="Engr-Linden-Andrei-Macarangcat-CV.pdf"');
+    res.setHeader('Content-Disposition', 'inline; filename="Engr-Linden-Andrei-Macarangcat-CV.pdf"');
     res.setHeader('Content-Length', String(pdfBuffer.length));
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     res.setHeader('X-Content-Type-Options', 'nosniff');
