@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/solutions", "destination": "/solutions.html" },
+    { "source": "/solutions/", "destination": "/solutions.html" },
+    { "source": "/platforms", "destination": "/platforms.html" },
+    { "source": "/platforms/", "destination": "/platforms.html" }
+  ]
+}

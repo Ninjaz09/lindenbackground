@@ -1147,10 +1147,13 @@ Required Changes:
     }
 
     // ======================================================================
-    // 11. Security Awareness Simulation Modal
+    // 11. Security Awareness Simulation Modal + Verified Credential Preview
     // ======================================================================
     const awarenessDialog = document.getElementById('awareness-dialog');
     const awarenessDocument = document.getElementById('awareness-document');
+    const awarenessVerifiedBtn = document.getElementById('awareness-verified-btn');
+    const awarenessStatusNote = document.getElementById('awareness-status-note');
+    let pendingPreview = null;
 
     document.addEventListener('click', (event) => {
         const awarenessTrigger = event.target.closest('.awareness-trigger');
@@ -1161,10 +1164,48 @@ Required Changes:
             awarenessDocument.textContent = awarenessTrigger.dataset.document || 'document';
         }
 
+        const previewSrc = awarenessTrigger.dataset.previewSrc || '';
+        const previewTitle = awarenessTrigger.dataset.previewTitle || 'Verified Credential';
+
+        if (previewSrc && awarenessVerifiedBtn) {
+            pendingPreview = { src: previewSrc, title: previewTitle };
+            awarenessVerifiedBtn.hidden = false;
+            if (awarenessStatusNote) {
+                awarenessStatusNote.textContent = 'Security check pause active. Once verified, you may proceed to preview the credential.';
+            }
+        } else {
+            pendingPreview = null;
+            if (awarenessVerifiedBtn) awarenessVerifiedBtn.hidden = true;
+            if (awarenessStatusNote) {
+                awarenessStatusNote.textContent = 'The sample file remains blocked in this security awareness demonstration.';
+            }
+        }
+
         if (typeof awarenessDialog.showModal === 'function') {
             awarenessDialog.showModal();
         }
     });
+
+    if (awarenessVerifiedBtn && awarenessDialog) {
+        awarenessVerifiedBtn.addEventListener('click', () => {
+            const target = pendingPreview;
+            awarenessDialog.close();
+            if (!target || !imageLightbox) return;
+            if (lightboxKicker) lightboxKicker.textContent = 'Verified Credential';
+            if (lightboxTitle) lightboxTitle.textContent = target.title;
+            if (lightboxImg) {
+                lightboxImg.src = target.src;
+                lightboxImg.alt = target.title;
+            }
+            document.querySelectorAll('[data-lightbox-switch]').forEach((btn) => {
+                btn.classList.remove('is-active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            if (typeof imageLightbox.showModal === 'function') {
+                imageLightbox.showModal();
+            }
+        });
+    }
 
     if (awarenessDialog) {
         awarenessDialog.querySelectorAll('[data-awareness-close]').forEach((btn) => {
@@ -1179,7 +1220,75 @@ Required Changes:
     }
 
     // ======================================================================
-    // 12. Copy Email Micro-Interaction
+    // 12. Executive CV Brief Modal & ATS Summary Copy
+    // ======================================================================
+    const cvDialog = document.getElementById('cv-dialog');
+    const openCvBriefBtn = document.getElementById('open-cv-brief-btn');
+    const copyAtsBtn = document.getElementById('copy-ats-btn');
+    const cvCopyBtn = document.getElementById('cv-copy-btn');
+
+    const ATS_SUMMARY_TEXT = [
+        'Linden Andrei Macarangcat — Executive Candidate Summary',
+        'Current Role: Head of Cybersecurity Department (Systems Integrator Company)',
+        'Education: B.S. in Computer Engineering | Certifications: Google Cybersecurity Certificate (6+ modules), Google IT Support',
+        'Location & Availability: Philippines (Open to Remote, Hybrid, and Onsite)',
+        'Contact: lindenmacarangcat@gmail.com | 09394277310 | linkedin.com/in/linden-andrei/',
+        '',
+        'Core Strengths:',
+        '- Client-Facing Security Advisory (Software & Hardware): EPP, EDR, XDR (CrowdStrike, Bitdefender, SEQRITE, eScan), Next-Gen Firewalls (NGFW), IPS/IDS, VLAN network segmentation.',
+        '- Platform Builder (Multi-Org, Cloud & On-Prem): Creator of LINEXA (ISO 27001:2022, NIST CSF 2.0, RA 10173, GDPR, HIPAA, FAIR EAL) and LINXASEC (AI AppSec, interactive mind maps, AI remediation prompts).',
+        '- Systems Integration & Automation: KlinikaHub healthcare SaaS security & UAT; Odoo ERP & Telavi telephony (SIP/WebSocket/API) analysis; BotSailor AI Agent & Messenger chatflows; Bank mobile & core banking user training.'
+    ].join('\n');
+
+    const openCvDialog = () => {
+        if (cvDialog && typeof cvDialog.showModal === 'function') {
+            cvDialog.showModal();
+        }
+    };
+
+    if (openCvBriefBtn) {
+        openCvBriefBtn.addEventListener('click', openCvDialog);
+    }
+
+    document.querySelectorAll('[data-open-cv-brief]').forEach((btn) => {
+        btn.addEventListener('click', openCvDialog);
+    });
+
+    if (cvDialog) {
+        cvDialog.querySelectorAll('[data-cv-close]').forEach((btn) => {
+            btn.addEventListener('click', () => cvDialog.close());
+        });
+
+        cvDialog.addEventListener('click', (event) => {
+            if (event.target === cvDialog) {
+                cvDialog.close();
+            }
+        });
+    }
+
+    const wireAtsCopy = (btn) => {
+        if (!btn) return;
+        let atsTimer = null;
+        const defaultLabel = btn.textContent;
+        btn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(ATS_SUMMARY_TEXT);
+                btn.textContent = 'ATS Summary Copied';
+            } catch {
+                btn.textContent = 'Summary Ready';
+            }
+            window.clearTimeout(atsTimer);
+            atsTimer = window.setTimeout(() => {
+                btn.textContent = defaultLabel;
+            }, 2200);
+        });
+    };
+
+    wireAtsCopy(copyAtsBtn);
+    wireAtsCopy(cvCopyBtn);
+
+    // ======================================================================
+    // 13. Copy Email Micro-Interaction
     // ======================================================================
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const copyEmailLabel = document.getElementById('copy-email-label');
@@ -1200,4 +1309,126 @@ Required Changes:
             }, 2200);
         });
     }
+
+    // ======================================================================
+    // 14. Direct-to-Gmail Contact Form (/api/contact + FormSubmit Fallback)
+    // ======================================================================
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+    const contactSubmitBtn = document.getElementById('contact-submit-btn');
+    const contactSubmitLabel = document.getElementById('contact-submit-label');
+
+    if (contactForm && contactStatus) {
+        const setFormStatus = (type, text, mailtoHref = '') => {
+            contactStatus.hidden = false;
+            contactStatus.className = `form-status ${type}`;
+            contactStatus.textContent = text;
+
+            if (mailtoHref) {
+                contactStatus.appendChild(document.createTextNode(' '));
+                const link = document.createElement('a');
+                link.href = mailtoHref;
+                link.textContent = 'Open in Gmail / Email App instead';
+                contactStatus.appendChild(link);
+            }
+        };
+
+        const buildMailtoHref = (payload) => {
+            const subject = `[Portfolio] ${payload.topic || 'Inquiry'} — ${payload.name}`;
+            const body = [
+                `Name: ${payload.name}`,
+                `Email: ${payload.email}`,
+                `Organization: ${payload.organization || 'Not specified'}`,
+                `Topic: ${payload.topic || 'Portfolio Inquiry'}`,
+                '',
+                payload.message
+            ].join('\n');
+            return `mailto:lindenmacarangcat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        };
+
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const name = (contactForm.elements.namedItem('name')?.value || '').trim();
+            const email = (contactForm.elements.namedItem('email')?.value || '').trim();
+            const organization = (contactForm.elements.namedItem('organization')?.value || '').trim();
+            const topic = (contactForm.elements.namedItem('topic')?.value || 'Portfolio Inquiry').trim();
+            const message = (contactForm.elements.namedItem('message')?.value || '').trim();
+            const website = (contactForm.elements.namedItem('website')?.value || '').trim();
+
+            if (name.length < 2 || name.length > 100) {
+                setFormStatus('is-error', 'Please enter your full name (2–100 characters).');
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                setFormStatus('is-error', 'Please enter a valid email address so Linden can reply.');
+                return;
+            }
+
+            if (message.length < 10 || message.length > 3000) {
+                setFormStatus('is-error', 'Please write a message of at least 10 characters.');
+                return;
+            }
+
+            const payload = { name, email, organization, topic, message, website };
+            const mailtoHref = buildMailtoHref(payload);
+
+            if (contactSubmitBtn) contactSubmitBtn.disabled = true;
+            if (contactSubmitLabel) contactSubmitLabel.textContent = 'Sending to Gmail...';
+            setFormStatus('is-sending', 'Delivering your message directly to lindenmacarangcat@gmail.com...');
+
+            try {
+                const apiRes = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const apiData = await apiRes.json().catch(() => ({}));
+
+                if (apiRes.ok && apiData.ok) {
+                    setFormStatus('is-success', 'Sent! Your message was delivered directly to Linden Andrei Macarangcat’s Gmail.');
+                    contactForm.reset();
+                    return;
+                }
+
+                if (apiData.fallback === 'formsubmit') {
+                    const fsRes = await fetch('https://formsubmit.co/ajax/lindenmacarangcat@gmail.com', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Accept: 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: `[Portfolio] ${topic} — ${name}`,
+                            _replyto: email,
+                            _template: 'table',
+                            _captcha: 'false',
+                            name,
+                            email,
+                            organization: organization || 'Not specified',
+                            topic,
+                            message
+                        })
+                    });
+
+                    const fsData = await fsRes.json().catch(() => ({}));
+                    if (fsRes.ok && (fsData.success === 'true' || fsData.success === true)) {
+                        setFormStatus('is-success', 'Message dispatched to lindenmacarangcat@gmail.com! Linden will respond shortly.');
+                        contactForm.reset();
+                        return;
+                    }
+                }
+
+                setFormStatus('is-error', apiData.error || 'Could not deliver automatically right now.', mailtoHref);
+            } catch {
+                setFormStatus('is-error', 'Connection error while sending your message.', mailtoHref);
+            } finally {
+                if (contactSubmitBtn) contactSubmitBtn.disabled = false;
+                if (contactSubmitLabel) contactSubmitLabel.textContent = 'Send Directly to Gmail';
+            }
+        });
+    }
 })();
+
