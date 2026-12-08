@@ -142,123 +142,60 @@
         </div>
 
         <!-- ================================================================
-             01 · FLAGSHIP SUITE SHOWCASE: LINEXA & LINXASEC (FIRST SECTION)
+             01 · SYSTEMS & PLATFORMS I BUILT (PICTURE-FIRST GALLERY + MODAL)
              ================================================================ -->
         <section id="platforms" class="section flagship-section">
             <div class="container">
-                <div class="flagship-header reveal">
-                    <div class="flagship-title-block">
-                        <span class="flagship-kicker">01 · Flagship Multi-Org Platforms · The LINEXA Ecosystem</span>
-                        <h2 class="flagship-headline">Built for multiple organizations. Ready for cloud or on-premises.</h2>
-                        <p class="flagship-lead">Both <strong>LINEXA</strong> and <strong>LINXASEC by LINEXA</strong> are engineered with multi-organization tenant isolation and flexible deployment—supporting multi-entity groups, managed security teams, and regulated organizations running in the cloud, private VPCs, or on-premises infrastructure.</p>
+                <div class="section-header-split reveal">
+                    <div class="section-header">
+                        <span class="section-index tabular-nums">01</span>
+                        <div>
+                            <h2 class="section-title">Systems &amp; Platforms I Built</h2>
+                            <p class="section-subtitle">Point to either screenshot and click to explore the security platform I built.</p>
+                        </div>
                     </div>
-                    <div class="flagship-header-actions">
-                        <a href="/platforms" class="btn btn-primary">
-                            <span>Open Platform Deep-Dive</span>
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </a>
-                        <button type="button" class="btn btn-ghost" id="open-suite-lightbox">Inspect Live Captures</button>
-                    </div>
+                    <a href="/platforms" class="btn btn-ghost btn-sm">Open Full Platform Page</a>
                 </div>
 
-                <!-- Dual Live Platform Preview Frames (Both Real Captures Immediately Visible) -->
-                <div class="suite-preview-grid reveal">
-                    <!-- Platform 1: LINEXA -->
-                    <article class="platform-showcase surface-card is-selected" id="card-preview-linexa" data-suite-card="linexa">
-                        <div class="platform-window-bar">
-                            <div class="platform-window-title">
+                <!-- Picture-First Platform Showcase (Clean Images + Hover Prompt -> Modal) -->
+                <div class="platform-gallery-grid reveal">
+                    <button type="button" class="platform-picture-card" data-platform-modal="linexa" aria-label="Click to know more about LINEXA, a multi-organization GRC and FAIR risk platform built by Linden Andrei Macarangcat">
+                        <div class="img-fallback" aria-hidden="true"><span>LINEXA</span></div>
+                        <img
+                            src="/assets/aistudio/Lynexa_12f44137.png"
+                            alt="LINEXA multi-organization GRC Dashboard built by Linden Andrei Macarangcat"
+                            class="platform-screenshot"
+                            referrerpolicy="no-referrer"
+                            loading="eager"
+                        >
+                        <div class="platform-hover-overlay">
+                            <span class="platform-hover-kicker">
                                 <span class="brand-accent-mark mark-indigo" aria-hidden="true"></span>
-                                <span>LINEXA · Multi-Org GRC, Privacy &amp; FAIR Risk</span>
-                            </div>
-                            <button type="button" class="window-expand-btn" data-lightbox-open="linexa" aria-label="Expand LINEXA dashboard screenshot">
-                                <span>Expand</span>
-                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </button>
+                                <span>LINEXA · Built by Linden</span>
+                            </span>
+                            <span class="platform-hover-prompt">Click to know more about this security tool that I built</span>
+                            <span class="platform-hover-sub">Multi-Org GRC, Data Privacy &amp; FAIR Risk Platform</span>
                         </div>
-                        <button type="button" class="platform-media-btn" data-lightbox-open="linexa" aria-label="Open fullscreen LINEXA dashboard capture">
-                            <div class="img-fallback" aria-hidden="true"><span>LINEXA</span></div>
-                            <img
-                                src="/assets/aistudio/Lynexa_12f44137.png"
-                                alt="LINEXA multi-organization GRC Dashboard showing ISO 27001:2022 to NIST CSF 2.0 to FAIR multi-framework mapping and Expected Annual Loss projection"
-                                class="platform-screenshot"
-                                referrerpolicy="no-referrer"
-                                loading="eager"
-                            >
-                        </button>
-                        <div class="platform-card-footer">
-                            <div>
-                                <h3>LINEXA</h3>
-                                <p>Manage compliance. Protect data. Quantify risk across organizations.</p>
-                            </div>
-                            <a href="/platforms?suite=linexa#suite-deepdive" class="suite-focus-btn is-active">Explore 9 Capabilities</a>
-                        </div>
-                    </article>
+                    </button>
 
-                    <!-- Platform 2: LINXASEC by LINEXA -->
-                    <article class="platform-showcase surface-card" id="card-preview-linxasec" data-suite-card="linxasec">
-                        <div class="platform-window-bar">
-                            <div class="platform-window-title">
+                    <button type="button" class="platform-picture-card" data-platform-modal="linxasec" aria-label="Click to know more about LINXASEC by LINEXA, an AI application security platform built by Linden Andrei Macarangcat">
+                        <div class="img-fallback" aria-hidden="true"><span>LINXASEC</span></div>
+                        <img
+                            src="/assets/aistudio/image_83ce137d.png"
+                            alt="LINXASEC by LINEXA Application Security Mind Map built by Linden Andrei Macarangcat"
+                            class="platform-screenshot"
+                            referrerpolicy="no-referrer"
+                            loading="eager"
+                        >
+                        <div class="platform-hover-overlay">
+                            <span class="platform-hover-kicker">
                                 <span class="brand-accent-mark mark-crimson" aria-hidden="true"></span>
-                                <span>LINXASEC by LINEXA · Multi-Org AppSec AI</span>
-                            </div>
-                            <button type="button" class="window-expand-btn" data-lightbox-open="linxasec" aria-label="Expand LINXASEC mind map screenshot">
-                                <span>Expand</span>
-                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </button>
+                                <span>LINXASEC by LINEXA · Built by Linden</span>
+                            </span>
+                            <span class="platform-hover-prompt">Click to know more about this security tool that I built</span>
+                            <span class="platform-hover-sub">AI-Powered Application Security &amp; Code Intelligence</span>
                         </div>
-                        <button type="button" class="platform-media-btn" data-lightbox-open="linxasec" aria-label="Open fullscreen LINXASEC Application Mind Map capture">
-                            <div class="img-fallback" aria-hidden="true"><span>LINXASEC</span></div>
-                            <img
-                                src="/assets/aistudio/image_83ce137d.png"
-                                alt="LINXASEC by LINEXA Application Mind Map showing multi-org selector, repository graph, route relationships, CWE-287 finding, and AI remediation trigger"
-                                class="platform-screenshot"
-                                referrerpolicy="no-referrer"
-                                loading="eager"
-                            >
-                        </button>
-                        <div class="platform-card-footer">
-                            <div>
-                                <h3>LINXASEC by LINEXA</h3>
-                                <p>See the code. Understand the risk. Secure every application.</p>
-                            </div>
-                            <a href="/platforms?suite=linxasec#suite-deepdive" class="suite-focus-btn">Explore 7 Capabilities</a>
-                        </div>
-                    </article>
-                </div>
-
-                <!-- Multi-Organization & Deployment Architecture Bar -->
-                <div class="deployment-strip surface-card reveal">
-                    <div class="deployment-cell">
-                        <span class="deployment-label">Architecture</span>
-                        <strong class="deployment-value">Multi-Organization Scope</strong>
-                        <span class="deployment-note">Manage multiple companies, subsidiaries, client orgs, and in-house SaaS scopes from one console.</span>
-                    </div>
-                    <div class="deployment-cell">
-                        <span class="deployment-label">Deployment</span>
-                        <strong class="deployment-value">Cloud · Hybrid · On-Premises</strong>
-                        <span class="deployment-note">Deployable as SaaS, self-hosted private cloud, or on-premises for strict data residency &amp; internal networks.</span>
-                    </div>
-                    <div class="deployment-cell">
-                        <span class="deployment-label">Access Control</span>
-                        <strong class="deployment-value">Role &amp; Tenant Isolation</strong>
-                        <span class="deployment-note">Organization-level separation, role-based permissions, and scoped audit visibility per entity.</span>
-                    </div>
-                    <div class="deployment-cell">
-                        <span class="deployment-label">Output Focus</span>
-                        <strong class="deployment-value">Reports, FAIR EAL &amp; Prompts</strong>
-                        <span class="deployment-note">Executive readiness reports, financial risk projections, and AI-ready code remediation prompts.</span>
-                    </div>
-                </div>
-
-                <div class="platforms-preview-cta surface-card reveal">
-                    <p><strong>Want the full technical breakdown?</strong> Explore interactive capabilities, FAIR financial exposure snapshots, AI remediation prompt examples, and Cloud vs. On-Premises topologies on the dedicated Platforms page.</p>
-                    <a href="/platforms" class="btn btn-primary btn-sm">Launch Interactive Explorer</a>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1297,6 +1234,77 @@
             <a href="#hero" class="back-to-top">Back to top</a>
         </div>
     </footer>
+
+    <!-- Organized Platform Detail Modal (Triggered by Picture Gallery Hover Cards) -->
+    <dialog id="platform-detail-dialog" class="modal-dialog platform-modal-dialog" aria-labelledby="platform-modal-title">
+        <div class="platform-modal-shell">
+            <div class="platform-modal-topbar">
+                <div class="platform-modal-heading">
+                    <span class="modal-kicker" id="platform-modal-kicker">Built by Linden Andrei Macarangcat</span>
+                    <h2 id="platform-modal-title">LINEXA</h2>
+                </div>
+                <div class="platform-modal-controls">
+                    <div class="filter-bar" role="tablist" aria-label="Switch platform inside modal">
+                        <button type="button" class="filter-btn is-active" data-platform-modal-switch="linexa" role="tab" aria-selected="true">LINEXA</button>
+                        <button type="button" class="filter-btn" data-platform-modal-switch="linxasec" role="tab" aria-selected="false">LINXASEC</button>
+                    </div>
+                    <button type="button" class="modal-close" data-platform-modal-close aria-label="Close platform details">&times;</button>
+                </div>
+            </div>
+
+            <div class="platform-modal-body">
+                <div class="platform-modal-media-col">
+                    <button type="button" class="platform-modal-preview-btn" id="platform-modal-zoom-btn" aria-label="View full screen platform screenshot">
+                        <img
+                            id="platform-modal-img"
+                            src="/assets/aistudio/Lynexa_12f44137.png"
+                            alt="LINEXA multi-organization dashboard preview"
+                            referrerPolicy="no-referrer"
+                        >
+                        <span class="platform-modal-zoom-hint">Click image to enlarge</span>
+                    </button>
+
+                    <div class="platform-modal-meta-strip">
+                        <div class="platform-modal-meta-cell">
+                            <span>Creator</span>
+                            <strong>Linden Andrei M.</strong>
+                        </div>
+                        <div class="platform-modal-meta-cell">
+                            <span>Tenancy</span>
+                            <strong>Multi-Organization</strong>
+                        </div>
+                        <div class="platform-modal-meta-cell">
+                            <span>Deployment</span>
+                            <strong>Cloud &amp; On-Prem</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="platform-modal-info-col">
+                    <p class="platform-modal-summary" id="platform-modal-summary"></p>
+
+                    <div class="filter-bar" role="tablist" aria-label="Platform detail sections">
+                        <button type="button" class="filter-btn is-active" data-platform-tab="capabilities" role="tab" aria-selected="true">What It Does</button>
+                        <button type="button" class="filter-btn" data-platform-tab="architecture" role="tab" aria-selected="false">Frameworks &amp; Tech</button>
+                        <button type="button" class="filter-btn" data-platform-tab="value" role="tab" aria-selected="false">Deployment &amp; Value</button>
+                    </div>
+
+                    <div class="platform-modal-panel">
+                        <span class="platform-modal-panel-title" id="platform-modal-panel-title">Core Capabilities</span>
+                        <ul class="platform-modal-list" id="platform-modal-list"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="platform-modal-footer">
+                <a href="/platforms" class="btn btn-ghost btn-sm" id="platform-modal-deepdive-link">Open Full Platform Page</a>
+                <div class="platform-modal-footer-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="platform-modal-inquire-btn">Inquire About This Platform</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-platform-modal-close>Close</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Fullscreen Lightbox Modal for LINEXA & LINXASEC Captures -->
     <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">

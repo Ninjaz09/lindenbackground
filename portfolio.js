@@ -1311,7 +1311,7 @@ Required Changes:
     }
 
     // ======================================================================
-    // 14. Direct-to-Gmail Contact Form (/api/contact + FormSubmit Fallback)
+    // 14. Direct-to-Gmail Contact Form (/api/contact + Direct Gmail Compose)
     // ======================================================================
     const contactForm = document.getElementById('contact-form');
     const contactStatus = document.getElementById('contact-status');
@@ -1319,21 +1319,7 @@ Required Changes:
     const contactSubmitLabel = document.getElementById('contact-submit-label');
 
     if (contactForm && contactStatus) {
-        const setFormStatus = (type, text, mailtoHref = '') => {
-            contactStatus.hidden = false;
-            contactStatus.className = `form-status ${type}`;
-            contactStatus.textContent = text;
-
-            if (mailtoHref) {
-                contactStatus.appendChild(document.createTextNode(' '));
-                const link = document.createElement('a');
-                link.href = mailtoHref;
-                link.textContent = 'Open in Gmail / Email App instead';
-                contactStatus.appendChild(link);
-            }
-        };
-
-        const buildMailtoHref = (payload) => {
+        const buildComposePayload = (payload) => {
             const subject = `[Portfolio] ${payload.topic || 'Inquiry'} — ${payload.name}`;
             const body = [
                 `Name: ${payload.name}`,
@@ -1343,7 +1329,42 @@ Required Changes:
                 '',
                 payload.message
             ].join('\n');
-            return `mailto:lindenmacarangcat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            const gmailWebHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('lindenmacarangcat@gmail.com')}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const mailtoHref = `mailto:lindenmacarangcat@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            return { gmailWebHref, mailtoHref };
+        };
+
+        const setFormStatus = (type, text, links = null) => {
+            contactStatus.hidden = false;
+            contactStatus.className = `form-status ${type}`;
+            contactStatus.textContent = '';
+
+            const msgNode = document.createElement('p');
+            msgNode.style.margin = '0';
+            msgNode.textContent = text;
+            contactStatus.appendChild(msgNode);
+
+            if (links) {
+                const actionsRow = document.createElement('div');
+                actionsRow.className = 'form-status-actions';
+
+                const gmailBtn = document.createElement('a');
+                gmailBtn.href = links.gmailWebHref;
+                gmailBtn.target = '_blank';
+                gmailBtn.rel = 'noopener noreferrer';
+                gmailBtn.className = 'btn btn-primary btn-sm';
+                gmailBtn.textContent = 'Send via Gmail Web';
+
+                const mailtoBtn = document.createElement('a');
+                mailtoBtn.href = links.mailtoHref;
+                mailtoBtn.className = 'btn btn-ghost btn-sm';
+                mailtoBtn.textContent = 'Open Email App';
+
+                actionsRow.appendChild(gmailBtn);
+                actionsRow.appendChild(mailtoBtn);
+                contactStatus.appendChild(actionsRow);
+            }
         };
 
         contactForm.addEventListener('submit', async (event) => {
@@ -1372,7 +1393,7 @@ Required Changes:
             }
 
             const payload = { name, email, organization, topic, message, website };
-            const mailtoHref = buildMailtoHref(payload);
+            const composeLinks = buildComposePayload(payload);
 
             if (contactSubmitBtn) contactSubmitBtn.disabled = true;
             if (contactSubmitLabel) contactSubmitLabel.textContent = 'Sending to Gmail...';
@@ -1393,40 +1414,242 @@ Required Changes:
                     return;
                 }
 
-                if (apiData.fallback === 'formsubmit') {
-                    const fsRes = await fetch('https://formsubmit.co/ajax/lindenmacarangcat@gmail.com', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            Accept: 'application/json'
-                        },
-                        body: JSON.stringify({
-                            _subject: `[Portfolio] ${topic} — ${name}`,
-                            _replyto: email,
-                            _template: 'table',
-                            _captcha: 'false',
-                            name,
-                            email,
-                            organization: organization || 'Not specified',
-                            topic,
-                            message
-                        })
-                    });
-
-                    const fsData = await fsRes.json().catch(() => ({}));
-                    if (fsRes.ok && (fsData.success === 'true' || fsData.success === true)) {
-                        setFormStatus('is-success', 'Message dispatched to lindenmacarangcat@gmail.com! Linden will respond shortly.');
-                        contactForm.reset();
-                        return;
-                    }
+                if (apiData.reason === 'smtp_not_configured') {
+                    setFormStatus(
+                        'is-sending',
+                        'Background Gmail SMTP is awaiting GMAIL_APP_PASSWORD in server settings. Send your pre-filled message straight to lindenmacarangcat@gmail.com with one click below:',
+                        composeLinks
+                    );
+                    return;
                 }
 
-                setFormStatus('is-error', apiData.error || 'Could not deliver automatically right now.', mailtoHref);
+                setFormStatus(
+                    'is-error',
+                    apiData.error || 'Could not deliver via background SMTP right now. Use Gmail Web or your mail app below:',
+                    composeLinks
+                );
             } catch {
-                setFormStatus('is-error', 'Connection error while sending your message.', mailtoHref);
+                setFormStatus(
+                    'is-error',
+                    'Could not reach the server relay. Send your pre-filled message straight to lindenmacarangcat@gmail.com below:',
+                    composeLinks
+                );
             } finally {
                 if (contactSubmitBtn) contactSubmitBtn.disabled = false;
                 if (contactSubmitLabel) contactSubmitLabel.textContent = 'Send Directly to Gmail';
+            }
+        });
+    }
+
+    // ======================================================================
+    // 15. Organized Platform Detail Modal (Hover Gallery -> Modal)
+    // ======================================================================
+    const platformDialog = document.getElementById('platform-detail-dialog');
+    const platformModalTitle = document.getElementById('platform-modal-title');
+    const platformModalKicker = document.getElementById('platform-modal-kicker');
+    const platformModalImg = document.getElementById('platform-modal-img');
+    const platformModalSummary = document.getElementById('platform-modal-summary');
+    const platformModalPanelTitle = document.getElementById('platform-modal-panel-title');
+    const platformModalList = document.getElementById('platform-modal-list');
+    const platformModalZoomBtn = document.getElementById('platform-modal-zoom-btn');
+    const platformModalDeepdiveLink = document.getElementById('platform-modal-deepdive-link');
+    const platformModalInquireBtn = document.getElementById('platform-modal-inquire-btn');
+    const contactTopicSelect = document.getElementById('contact-topic');
+
+    const PLATFORM_MODAL_DATA = {
+        linexa: {
+            kicker: 'Built by Linden Andrei Macarangcat · Multi-Org GRC & FAIR Risk',
+            title: 'LINEXA',
+            img: '/assets/aistudio/Lynexa_12f44137.png',
+            alt: 'LINEXA multi-organization GRC Dashboard showing ISO 27001:2022 to NIST CSF 2.0 to FAIR mapping and financial risk projection',
+            summary: 'Multi-organization governance, risk, compliance, and data privacy platform uniting regulatory frameworks, financial risk quantification (FAIR EAL), policy evidence, and security awareness in one environment.',
+            deepdiveHref: '/platforms?suite=linexa#suite-deepdive',
+            topicValue: 'LINEXA Platform (GRC & FAIR)',
+            tabs: {
+                capabilities: {
+                    label: 'What LINEXA Does',
+                    items: [
+                        ['Compliance & Framework Management', 'Assess controls, detect gaps, and track readiness across ISO/IEC 27001:2022 & NIST CSF 2.0.'],
+                        ['Data Privacy Management', 'Manage Philippine DPA (RA 10173), GDPR, and HIPAA compliance requirements across entities.'],
+                        ['Financial Risk Analysis (FAIR)', 'Translate technical risks into Expected Annual Loss (EAL) and 3-year exposure projections.'],
+                        ['Policy, Evidence & Remediation', 'Centralize security policies, audit records, corrective action plans, and threat education.']
+                    ]
+                },
+                architecture: {
+                    label: 'Frameworks & Architecture',
+                    items: [
+                        ['Supported Standards', 'ISO/IEC 27001:2022, NIST CSF 2.0, Philippine DPA (RA 10173), GDPR, HIPAA, and FAIR.'],
+                        ['Multi-Framework Mapping', 'Interactive linkage tracing ISO clauses -> NIST functions -> FAIR risk stages visually.'],
+                        ['Multi-Organization Scoping', 'Switch cleanly across client companies, subsidiaries, and in-house SaaS products.'],
+                        ['Role & Access Controls', 'Granular platform user management, account activation, and scoped audit visibility.']
+                    ]
+                },
+                value: {
+                    label: 'Deployment & Business Value',
+                    items: [
+                        ['Cloud, Hybrid or On-Premises', 'Deploy as hosted SaaS, inside a private VPC, or fully on-premises for strict data residency.'],
+                        ['Boardroom-Ready Reporting', 'Speaks leadership language by connecting security gaps directly to financial exposure.'],
+                        ['Replaces Scattered Spreadsheets', 'Eliminates fragmented trackers by unifying risk, compliance, documents, and awareness.'],
+                        ['Built for Advisory & Internal Teams', 'Ideal for Systems Integrators, virtual CISOs, DPOs, and multi-entity compliance teams.']
+                    ]
+                }
+            }
+        },
+        linxasec: {
+            kicker: 'Built by Linden Andrei Macarangcat · AI Application Security & Code Intelligence',
+            title: 'LINXASEC by LINEXA',
+            img: '/assets/aistudio/image_83ce137d.png',
+            alt: 'LINXASEC by LINEXA Application Security Mind Map showing repository graph, API routes, CWE-287 finding, and AI remediation trigger',
+            summary: 'AI-powered application security platform that analyzes full-stack repositories, maps component architecture interactively, detects missing security controls, and generates copy-ready AI remediation prompts.',
+            deepdiveHref: '/platforms?suite=linxasec#suite-deepdive',
+            topicValue: 'LINXASEC Platform (AI AppSec)',
+            tabs: {
+                capabilities: {
+                    label: 'What LINXASEC Does',
+                    items: [
+                        ['Full-Repo Code & Dependency Scan', 'Inspects GitHub repositories, configs, packages, and exposed secrets across the full stack.'],
+                        ['Interactive Application Mind Map', 'Visualizes files, routes, APIs, databases, and security controls in a live architecture graph.'],
+                        ['Missing Security Control Detection', 'Flags missing backend authz checks, weak session/token revocation, and unvalidated inputs.'],
+                        ['AI-Ready Remediation Prompts', 'Turns every finding into a context-aware prompt developers can paste directly into AI coding tools.']
+                    ]
+                },
+                architecture: {
+                    label: 'Security Flow & Intelligence',
+                    items: [
+                        ['End-to-End Flow Tracing', 'Traces registration, login, session lifecycle, API endpoints, and account deletion workflows.'],
+                        ['Standards Mapping', 'Maps findings cleanly to OWASP Top 10, CWE identifiers, and MITRE ATT&CK techniques.'],
+                        ['Multi-Organization Repository Scope', 'Separates scans, projects, and executive reports across multiple organizations.'],
+                        ['Executive & Technical Reports', 'Delivers clear risk posture summaries alongside exact file and line-level code context.']
+                    ]
+                },
+                value: {
+                    label: 'Deployment & Business Value',
+                    items: [
+                        ['Cloud, VPC or Air-Gapped On-Prem', 'Run locally or inside internal infrastructure so proprietary source code never leaves your boundary.'],
+                        ['Built for AI-Accelerated Coding', 'Catches structural gaps in AI-generated web apps that work functionally yet miss backend controls.'],
+                        ['Faster Remediation Cycles', 'Bridges security reviews and developer fixes without manual back-and-forth bottlenecks.'],
+                        ['Pairs Natively with LINEXA', 'Feeds technical application security posture directly into organizational governance and risk tracking.']
+                    ]
+                }
+            }
+        }
+    };
+
+    if (platformDialog) {
+        let activePlatformKey = 'linexa';
+        let activePlatformTab = 'capabilities';
+
+        const renderPlatformModal = () => {
+            const data = PLATFORM_MODAL_DATA[activePlatformKey] || PLATFORM_MODAL_DATA.linexa;
+            const tabData = data.tabs[activePlatformTab] || data.tabs.capabilities;
+
+            if (platformModalKicker) platformModalKicker.textContent = data.kicker;
+            if (platformModalTitle) platformModalTitle.textContent = data.title;
+            if (platformModalImg) {
+                platformModalImg.src = data.img;
+                platformModalImg.alt = data.alt;
+            }
+            if (platformModalSummary) platformModalSummary.textContent = data.summary;
+            if (platformModalPanelTitle) platformModalPanelTitle.textContent = tabData.label;
+            if (platformModalDeepdiveLink) platformModalDeepdiveLink.href = data.deepdiveHref;
+
+            if (platformModalList) {
+                platformModalList.textContent = '';
+                tabData.items.forEach(([lead, desc]) => {
+                    const li = document.createElement('li');
+                    const strong = document.createElement('strong');
+                    strong.textContent = `${lead}: `;
+                    li.appendChild(strong);
+                    li.appendChild(document.createTextNode(desc));
+                    platformModalList.appendChild(li);
+                });
+            }
+
+            platformDialog.querySelectorAll('[data-platform-modal-switch]').forEach((btn) => {
+                const isMatch = btn.dataset.platformModalSwitch === activePlatformKey;
+                btn.classList.toggle('is-active', isMatch);
+                btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            });
+
+            platformDialog.querySelectorAll('[data-platform-tab]').forEach((btn) => {
+                const isMatch = btn.dataset.platformTab === activePlatformTab;
+                btn.classList.toggle('is-active', isMatch);
+                btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            });
+        };
+
+        document.querySelectorAll('[data-platform-modal]').forEach((cardBtn) => {
+            cardBtn.addEventListener('click', () => {
+                const key = cardBtn.dataset.platformModal;
+                activePlatformKey = key === 'linxasec' ? 'linxasec' : 'linexa';
+                activePlatformTab = 'capabilities';
+                renderPlatformModal();
+                if (typeof platformDialog.showModal === 'function') {
+                    platformDialog.showModal();
+                }
+            });
+        });
+
+        platformDialog.querySelectorAll('[data-platform-modal-switch]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activePlatformKey = btn.dataset.platformModalSwitch === 'linxasec' ? 'linxasec' : 'linexa';
+                renderPlatformModal();
+            });
+        });
+
+        platformDialog.querySelectorAll('[data-platform-tab]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activePlatformTab = btn.dataset.platformTab || 'capabilities';
+                renderPlatformModal();
+            });
+        });
+
+        if (platformModalZoomBtn && imageLightbox) {
+            platformModalZoomBtn.addEventListener('click', () => {
+                const data = PLATFORM_MODAL_DATA[activePlatformKey] || PLATFORM_MODAL_DATA.linexa;
+                if (lightboxKicker) lightboxKicker.textContent = data.title;
+                if (lightboxTitle) lightboxTitle.textContent = data.kicker;
+                if (lightboxImg) {
+                    lightboxImg.src = data.img;
+                    lightboxImg.alt = data.alt;
+                }
+                document.querySelectorAll('[data-lightbox-switch]').forEach((btn) => {
+                    const isMatch = btn.dataset.lightboxSwitch === activePlatformKey;
+                    btn.classList.toggle('is-active', isMatch);
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+                platformDialog.close();
+                if (typeof imageLightbox.showModal === 'function') {
+                    imageLightbox.showModal();
+                }
+            });
+        }
+
+        if (platformModalInquireBtn) {
+            platformModalInquireBtn.addEventListener('click', () => {
+                const data = PLATFORM_MODAL_DATA[activePlatformKey] || PLATFORM_MODAL_DATA.linexa;
+                platformDialog.close();
+                if (contactTopicSelect) {
+                    contactTopicSelect.value = data.topicValue;
+                }
+                const contactSection = document.getElementById('contact');
+                if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                window.setTimeout(() => {
+                    const nameInput = document.getElementById('contact-name');
+                    if (nameInput) nameInput.focus();
+                }, 420);
+            });
+        }
+
+        platformDialog.querySelectorAll('[data-platform-modal-close]').forEach((btn) => {
+            btn.addEventListener('click', () => platformDialog.close());
+        });
+
+        platformDialog.addEventListener('click', (event) => {
+            if (event.target === platformDialog) {
+                platformDialog.close();
             }
         });
     }

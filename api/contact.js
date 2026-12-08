@@ -74,43 +74,51 @@ export async function handleContactRequest(req, res) {
   const gmailUser = (process.env.GMAIL_USER || 'lindenmacarangcat@gmail.com').trim();
   const gmailAppPassword = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
   const recipient = (process.env.CONTACT_TO_EMAIL || gmailUser).trim();
+  const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+  const web3formsKey = (process.env.WEB3FORMS_ACCESS_KEY || '').trim();
 
+  const safeTopic = topic || 'Portfolio Inquiry';
+  const subject = `[Portfolio] ${safeTopic} — ${name}`;
+  const textBody = [
+    `New message from your portfolio contact form`,
+    `------------------------------------------`,
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Organization: ${organization || 'Not specified'}`,
+    `Topic: ${safeTopic}`,
+    ``,
+    `Message:`,
+    message
+  ].join('\n');
+
+  const htmlBody = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #18181b; max-width: 600px; line-height: 1.6;">
+      <h2 style="margin: 0 0 12px; font-size: 18px; color: #111827;">New Portfolio Message</h2>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px;">
+        <tr><td style="padding: 6px 0; color: #6b7280; width: 120px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(name)}</td></tr>
+        <tr><td style="padding: 6px 0; color: #6b7280;">Email</td><td style="padding: 6px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
+        <tr><td style="padding: 6px 0; color: #6b7280;">Organization</td><td style="padding: 6px 0;">${escapeHtml(organization || 'Not specified')}</td></tr>
+        <tr><td style="padding: 6px 0; color: #6b7280;">Topic</td><td style="padding: 6px 0;">${escapeHtml(safeTopic)}</td></tr>
+      </table>
+      <div style="padding: 14px 16px; background: #f4f4f5; border-radius: 8px; white-space: pre-wrap; font-size: 14px;">${escapeHtml(message)}</div>
+    </div>
+  `;
+
+  // 1. Primary: Direct Gmail SMTP via Nodemailer
   if (gmailAppPassword) {
     try {
       const transporter = nodemailer.createTransport({
-        service: 'gmail',
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true,
+        connectionTimeout: 8000,
+        greetingTimeout: 8000,
+        socketTimeout: 10000,
         auth: {
           user: gmailUser,
           pass: gmailAppPassword
         }
       });
-
-      const safeTopic = topic || 'Portfolio Inquiry';
-      const subject = `[Portfolio] ${safeTopic} — ${name}`;
-      const textBody = [
-        `New message from your portfolio contact form`,
-        `------------------------------------------`,
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Organization: ${organization || 'Not specified'}`,
-        `Topic: ${safeTopic}`,
-        ``,
-        `Message:`,
-        message
-      ].join('\n');
-
-      const htmlBody = `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #18181b; max-width: 600px; line-height: 1.6;">
-          <h2 style="margin: 0 0 12px; font-size: 18px; color: #111827;">New Portfolio Message</h2>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px;">
-            <tr><td style="padding: 6px 0; color: #6b7280; width: 120px;">Name</td><td style="padding: 6px 0; font-weight: 600;">${escapeHtml(name)}</td></tr>
-            <tr><td style="padding: 6px 0; color: #6b7280;">Email</td><td style="padding: 6px 0;"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-            <tr><td style="padding: 6px 0; color: #6b7280;">Organization</td><td style="padding: 6px 0;">${escapeHtml(organization || 'Not specified')}</td></tr>
-            <tr><td style="padding: 6px 0; color: #6b7280;">Topic</td><td style="padding: 6px 0;">${escapeHtml(safeTopic)}</td></tr>
-          </table>
-          <div style="padding: 14px 16px; background: #f4f4f5; border-radius: 8px; white-space: pre-wrap; font-size: 14px;">${escapeHtml(message)}</div>
-        </div>
-      `;
 
       await transporter.sendMail({
         from: `"Linden Portfolio Contact" <${gmailUser}>`,
@@ -124,22 +132,95 @@ export async function handleContactRequest(req, res) {
       return res.status(200).json({
         ok: true,
         delivery: 'gmail_smtp',
-        message: 'Message delivered directly to Linden Andrei Macarangcat.'
+        message: `Message delivered directly to ${recipient}.`
       });
     } catch (error) {
-      console.error('Gmail SMTP send failed:', error?.message || error);
+      const errCode = error?.code || '';
+      console.error('Gmail SMTP send failed:', errCode, error?.message || error);
+      const userHint =
+        errCode === 'EAUTH'
+          ? 'Gmail SMTP authentication failed—verify GMAIL_USER and a 16-character Google App Password (GMAIL_APP_PASSWORD) in your environment variables. Meanwhile, send immediately via Gmail Web below:'
+          : 'Background SMTP relay is unreachable from this host right now. Send your pre-filled message straight to lindenmacarangcat@gmail.com below:';
+
       return res.status(502).json({
         ok: false,
-        fallback: 'formsubmit',
-        error: 'Direct SMTP relay is temporarily unavailable. Attempting backup delivery...'
+        reason: 'smtp_auth_or_network_error',
+        error: userHint
       });
+    }
+  }
+
+  // 2. Optional API Relay: Resend
+  if (resendApiKey) {
+    try {
+      const resendRes = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${resendApiKey}`
+        },
+        body: JSON.stringify({
+          from: process.env.RESEND_FROM || 'Portfolio Contact <onboarding@resend.dev>',
+          to: [recipient],
+          reply_to: email,
+          subject,
+          text: textBody,
+          html: htmlBody
+        })
+      });
+
+      if (resendRes.ok) {
+        return res.status(200).json({
+          ok: true,
+          delivery: 'resend',
+          message: `Message delivered directly to ${recipient}.`
+        });
+      }
+    } catch (error) {
+      console.error('Resend relay failed:', error?.message || error);
+    }
+  }
+
+  // 3. Optional API Relay: Web3Forms (server-side)
+  if (web3formsKey) {
+    try {
+      const w3Res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject,
+          from_name: name,
+          replyto: email,
+          name,
+          email,
+          organization: organization || 'Not specified',
+          topic: safeTopic,
+          message
+        })
+      });
+
+      const w3Data = await w3Res.json().catch(() => ({}));
+      if (w3Res.ok && w3Data.success) {
+        return res.status(200).json({
+          ok: true,
+          delivery: 'web3forms',
+          message: `Message delivered directly to ${recipient}.`
+        });
+      }
+    } catch (error) {
+      console.error('Web3Forms relay failed:', error?.message || error);
     }
   }
 
   return res.status(200).json({
     ok: false,
-    fallback: 'formsubmit',
-    reason: 'smtp_not_configured'
+    reason: 'smtp_not_configured',
+    recipient,
+    error: 'Server Gmail relay requires GMAIL_APP_PASSWORD in environment settings. Use one-click Gmail compose below to send immediately.'
   });
 }
 
