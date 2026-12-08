@@ -3,725 +3,1232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linden Andrei Macarangcat | Technology Solutions & Cybersecurity Professional</title>
-    <meta name="description" content="Linden Andrei Macarangcat is a technology professional specializing in cybersecurity, systems integration, IT solutions, data privacy, healthcare technology, automation, and AI-assisted chat workflows.">
-    <meta property="og:title" content="Linden Andrei Macarangcat | Cybersecurity & Systems Integration">
-    <meta property="og:description" content="Secure systems, connected technology, and practical automation solutions across cybersecurity, healthcare IT, SaaS, compliance, and customer engagement.">
+    <title>Linden Andrei Macarangcat | Head of Cybersecurity · Platform Builder · Automator</title>
+    <meta name="description" content="Linden Andrei Macarangcat is Head of the Cybersecurity Department at a Systems Integrator company—advising client organizations on software and hardware security (EPP, EDR, XDR, Firewalls) and building multi-org platforms LINEXA and LINXASEC.">
+    <meta property="og:title" content="Linden Andrei Macarangcat | Head of Cybersecurity · Build · Automate · Secure">
+    <meta property="og:description" content="Client-facing Head of Cybersecurity at a Systems Integrator company covering EPP, EDR, XDR, Next-Gen Firewalls, workflow automation, and multi-org platforms LINEXA &amp; LINXASEC.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="portfolio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav id="navbar">
-        <div class="container">
-            <div class="logo">
-                <span class="logo-text">Linden Macarangcat</span>
-                <span class="logo-subtext">Cybersecurity · Systems Integration · Automation</span>
-            </div>
-            <input type="checkbox" id="menu-toggle">
-            <label for="menu-toggle" class="hamburger">
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
-            </label>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Expertise</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#tools">Tools</a></li>
-                <li><a href="#certificates">Certificates</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+    <!-- Top Scroll Progress Hairline -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Hero Section -->
-    <header id="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <p class="hero-label">Business Impact · Continuity · Growth</p>
-                    <h1>Securing Systems. Connecting Technology. Enabling Growth.</h1>
-                    <p>I help organizations improve operational continuity, reduce risk, and grow through practical cybersecurity, systems integration, and automation work.</p>
-                    <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary">View Work</a>
-                        <a href="#skills" class="btn btn-secondary">See Expertise</a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <img src="Picture.jpg" alt="Portrait of Linden Andrei Macarangcat" class="profile-img">
-                </div>
+    <!-- Navigation Bar (Strict 3-Zone Top Bar Contract) -->
+    <header id="navbar" class="site-header">
+        <div class="container header-inner">
+            <!-- Zone 1: Single-line Brand Wordmark -->
+            <a href="/" class="brand-wordmark">Linden Macarangcat</a>
+
+            <!-- Zone 2: Concise Single-Line Navigation Links -->
+            <nav class="primary-nav" aria-label="Primary navigation">
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#hero" class="is-active">Home</a></li>
+                    <li><a href="/solutions">Advisory</a></li>
+                    <li><a href="/platforms">Platforms</a></li>
+                    <li><a href="#projects">Work</a></li>
+                    <li><a href="#certificates">Credentials</a></li>
+                </ul>
+            </nav>
+
+            <!-- Zone 3: Single Primary Action + Mobile Menu Toggle -->
+            <div class="header-actions">
+                <a href="#contact" class="btn btn-primary btn-sm header-cta">Get in Touch</a>
+                <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobile-drawer" hidden>
+            <div class="container mobile-drawer-inner">
+                <a href="#hero" class="mobile-nav-link">Home</a>
+                <a href="/solutions" class="mobile-nav-link">Advisory (Software &amp; Hardware)</a>
+                <a href="/platforms" class="mobile-nav-link">Platforms (LINEXA &amp; LINXASEC)</a>
+                <a href="#projects" class="mobile-nav-link">Work &amp; Outputs</a>
+                <a href="#skills" class="mobile-nav-link">Expertise</a>
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#certificates" class="mobile-nav-link">Credentials</a>
+                <a href="#contact" class="btn btn-primary mobile-drawer-cta">Get in Touch</a>
             </div>
         </div>
     </header>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I am a Computer Engineering graduate and practical technology professional who builds static webpages with chatbox experiences and chatflow integrations, while supporting secure operations across cybersecurity, automation, SaaS, healthcare technology, and GRC.</p>
-                    <p>I’m not a full-stack developer; I create effective webpages, support systems integration workflows, and deliver training for bank mobile applications and core banking system processes.</p>
-                    <p>My work is focused on applying technology in a way that is secure, usable, and aligned with real business and operational needs.</p>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-ambient" aria-hidden="true"></div>
+            <div class="container">
+                <div class="hero-split">
+                    <div class="hero-text">
+                        <p class="hero-kicker hero-anim" style="--delay: 0ms;">Head of Cybersecurity · Systems Integrator · Platform Builder</p>
+                        <h1 class="hero-headline hero-anim" style="--delay: 80ms;">I Lead Security. Build Platforms. Automate Workflows.</h1>
+                        <p class="hero-lead hero-anim" style="--delay: 160ms;">Currently serving as <strong>Head of the Cybersecurity Department at a Systems Integrator company</strong>—working client-facing across organizations to strengthen businesses through both <strong>software and hardware</strong> (EPP, EDR, XDR, Firewalls), alongside building multi-org platforms <strong>LINEXA</strong> and <strong>LINXASEC</strong>.</p>
+                        <div class="hero-actions hero-anim" style="--delay: 240ms;">
+                            <a href="/solutions" class="btn btn-primary">
+                                <span>Software &amp; Hardware Advisory</span>
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </a>
+                            <a href="/platforms" class="btn btn-ghost">Explore LINEXA &amp; LINXASEC</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-media hero-anim" style="--delay: 140ms;">
+                        <div class="portrait-frame" id="hero-portrait-frame">
+                            <div class="img-fallback" aria-hidden="true">
+                                <span>LM</span>
+                            </div>
+                            <img src="Picture.jpg" alt="Portrait of Linden Andrei Macarangcat" class="portrait-img" referrerpolicy="no-referrer" loading="eager">
+                            <div class="portrait-scrim"></div>
+                            <div class="portrait-caption">
+                                <span class="portrait-name">Linden Andrei Macarangcat</span>
+                                <span class="portrait-meta">Head of Cybersecurity · Systems Integrator · Builder</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="education">
-                    <h3>Education & Training</h3>
-                    <p><strong>Bachelor of Science in Computer Engineering</strong></p>
-                    <p><strong>Google IT Support Professional Certificate</strong></p>
-                    <p><strong>Google Cybersecurity Certificate</strong></p>
-                    <p><strong>Current Development:</strong> GRC / ISO 27001 Training, CompTIA Security+ Preparation</p>
+
+                <!-- Full-Width Proof Strip Below Hero Split -->
+                <div class="proof-strip hero-anim" style="--delay: 320ms;">
+                    <div class="proof-item">
+                        <span class="proof-value">Head of Cyber</span>
+                        <span class="proof-label">Systems Integrator · Client-Facing</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-value">EPP · EDR · XDR</span>
+                        <span class="proof-label">Software, Firewalls &amp; Hardware</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-value">Multi-Org</span>
+                        <span class="proof-label">Cloud &amp; On-Prem LINEXA Suite</span>
+                    </div>
+                    <div class="proof-item">
+                        <span class="proof-value tabular-nums" data-count="6">6</span>
+                        <span class="proof-label">Google Cybersecurity Certifications</span>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Subtle Editorial Marquee Divider -->
+        <div class="marquee-divider" aria-hidden="true">
+            <div class="marquee-track">
+                <span>Head of Cybersecurity · Systems Integrator · Client-Facing Advisory · EPP · EDR · XDR · Next-Gen Firewalls · Multi-Org LINEXA &amp; LINXASEC · Cloud &amp; On-Prem · AI Chatflows · Odoo Integration · </span>
+                <span>Head of Cybersecurity · Systems Integrator · Client-Facing Advisory · EPP · EDR · XDR · Next-Gen Firewalls · Multi-Org LINEXA &amp; LINXASEC · Cloud &amp; On-Prem · AI Chatflows · Odoo Integration · </span>
             </div>
         </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section dark-section">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Cybersecurity</h3>
-                    <ul>
-                        <li>Security assessment</li>
-                        <li>Vulnerability assessment</li>
-                        <li>Security testing and hardening</li>
-                        <li>Endpoint security and protection</li>
-                        <li>Risk assessment</li>
-                        <li>Threat identification</li>
-                        <li>Security controls</li>
-                        <li>Security posture assessment</li>
-                        <li>Incident response fundamentals</li>
-                        <li>Security monitoring concepts</li>
-                        <li>CIA Triad</li>
-                        <li>MITRE ATT&CK familiarity</li>
-                    </ul>
+        <!-- ================================================================
+             CURRENT LEADERSHIP ROLE: HEAD OF CYBERSECURITY (SYSTEMS INTEGRATOR)
+             ================================================================ -->
+        <section id="advisory" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index tabular-nums">01</span>
+                    <div>
+                        <h2 class="section-title">Head of Cybersecurity · Systems Integrator Practice</h2>
+                        <p class="section-subtitle">Client-facing leadership partnering with organizations to strengthen business resilience across both software and hardware.</p>
+                    </div>
                 </div>
-                <div class="skill-category">
-                    <h3>GRC & Data Privacy</h3>
-                    <ul>
-                        <li>Governance, risk & compliance</li>
-                        <li>Data privacy and protection</li>
-                        <li>Data Protection Officer functions</li>
-                        <li>Philippine Data Privacy Act of 2012</li>
-                        <li>National Privacy Commission awareness</li>
-                        <li>Privacy governance</li>
-                        <li>Risk management</li>
-                        <li>ISO 27001 concepts</li>
-                        <li>Compliance documentation</li>
-                        <li>Audit readiness</li>
-                        <li>HIPAA Security Rule concepts</li>
-                        <li>HL7 security considerations</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>IT Infrastructure & Networking</h3>
-                    <ul>
-                        <li>IT support and troubleshooting</li>
-                        <li>Network troubleshooting</li>
-                        <li>TCP/IP fundamentals</li>
-                        <li>DNS and IP networking</li>
-                        <li>Network security</li>
-                        <li>Cloud infrastructure</li>
-                        <li>Infrastructure deployment</li>
-                        <li>Hardware and software troubleshooting</li>
-                        <li>Client-site technical deployment</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Systems Integration</h3>
-                    <ul>
-                        <li>Systems integration</li>
-                        <li>SaaS integration</li>
-                        <li>Chatbox / chatflow integration</li>
-                        <li>Third-party integration</li>
-                        <li>Business process integration</li>
-                        <li>Workflow integration</li>
-                        <li>Telephony integration</li>
-                        <li>Odoo integration and evaluation</li>
-                        <li>Cloud application integration</li>
-                        <li>Integration feasibility assessment</li>
-                        <li>Technical architecture analysis</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="skills-grid more-skills">
-                <div class="skill-category">
-                    <h3>Cloud & SaaS</h3>
-                    <ul>
-                        <li>AWS exposure</li>
-                        <li>Cloud-based applications</li>
-                        <li>SaaS architecture</li>
-                        <li>Cloud security</li>
-                        <li>Domain management</li>
-                        <li>DNS</li>
-                        <li>Cloudflare</li>
-                        <li>Cloud application troubleshooting</li>
-                        <li>Cloud-hosted healthcare applications</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Healthcare Technology</h3>
-                    <ul>
-                        <li>Healthcare IT / information systems</li>
-                        <li>Cloud-based clinic management systems</li>
-                        <li>Patient management</li>
-                        <li>Appointment scheduling</li>
-                        <li>Pharmacy and laboratory workflows</li>
-                        <li>Clinical consultation support</li>
-                        <li>Billing, cashier, and financial reporting</li>
-                        <li>PhilHealth workflows</li>
-                        <li>Queuing and healthcare SaaS</li>
-                        <li>Patient data security and privacy</li>
-                        <li>UAT and application security</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Automation & Digital Solutions</h3>
-                    <ul>
-                        <li>Workflow automation</li>
-                        <li>Chat automation</li>
-                        <li>Messenger automation</li>
-                        <li>Chatbots</li>
-                        <li>BotSailor</li>
-                        <li>JavaScript automation</li>
-                        <li>Customer communication automation</li>
-                        <li>FAQ automation</li>
-                        <li>Social media automation</li>
-                        <li>Business process automation</li>
-                        <li>Customer engagement automation</li>
-                        <li>Digital workflow automation</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="skills-grid more-skills">
-                <div class="skill-category">
-                    <h3>AI Agent & Intelligent Chat Automation</h3>
-                    <ul>
-                        <li>BotSailor AI Agent</li>
-                        <li>AI-powered chat responses</li>
-                        <li>AI customer conversations</li>
-                        <li>AI-assisted FAQ responses</li>
-                        <li>Customer inquiry handling</li>
-                        <li>Conversational chat automation</li>
-                        <li>Customer engagement automation</li>
-                        <li>Chatflow integration</li>
-                        <li>Human handoff</li>
-                        <li>Customer information collection</li>
-                        <li>Automated customer assistance</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Social Media & Digital Engagement</h3>
-                    <ul>
-                        <li>Facebook Page management</li>
-                        <li>Instagram business management</li>
-                        <li>Social media content planning</li>
-                        <li>Customer engagement</li>
-                        <li>Messenger management</li>
-                        <li>Comment management</li>
-                        <li>Automated responses</li>
-                        <li>FAQ management</li>
-                        <li>Digital marketing technology</li>
-                        <li>Audience engagement</li>
-                        <li>Lead generation workflows</li>
-                        <li>Messenger automation</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Chatflow & Customer Automation</h3>
-                    <ul>
-                        <li>Facebook Messenger</li>
-                        <li>BotSailor chatflows</li>
-                        <li>Automated replies</li>
-                        <li>Keyword triggers</li>
-                        <li>FAQ flows</li>
-                        <li>Follow-up buttons</li>
-                        <li>Comment-to-message automation</li>
-                        <li>Customer qualification</li>
-                        <li>Lead capture</li>
-                        <li>Customer routing</li>
-                        <li>Automated notifications</li>
-                        <li>Human handoff</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>QA & Security Testing</h3>
-                    <ul>
-                        <li>User acceptance testing</li>
-                        <li>Functional testing</li>
-                        <li>Security testing</li>
-                        <li>Test case development</li>
-                        <li>Authentication testing</li>
-                        <li>Access control testing</li>
-                        <li>Session management testing</li>
-                        <li>Abuse case identification</li>
-                        <li>Application testing</li>
-                        <li>Security validation</li>
-                        <li>Audit logging awareness</li>
-                        <li>Data segmentation and access control</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
 
-  <!-- Certificates Section -->
-<section id="certificates" class="section">
-    <div class="container">
-        <h2 class="section-title">Certifications</h2>
-        <div class="certificates-grid">
-            
-            <!-- Certificate 1 - Sample (Duplicate for each certificate) -->
-            <div class="certificate-card">
-                <a href="#" class="certificate-image-container awareness-trigger" data-document="Assets, Threats & Vulnerabilities certificate">
-                    <img src="ATV.jpg" alt="Assets, Threats and Vulnerabilities Certificate" class="certificate-image">
-                </a>
-                <div class="certificate-info">
-                    <h3>Assets, Threats & Vulnerabilities</h3>
-                    <p class="certificate-provider">Google Cybersecurity Certificate</p>
-                    <div class="certificate-skills">
-                        <span>Risk Assessment</span>
-                        <span>Vulnerability Management</span>
-                        <span>Threat Analysis</span>
-                    </div>
-                    <div class="certificate-actions">
-                        <a href="#" class="btn btn-view awareness-trigger" data-document="Assets, Threats & Vulnerabilities certificate">View Full</a>
-                        <a href="#" class="btn awareness-trigger" data-document="Assets, Threats & Vulnerabilities certificate PDF">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Certificate 2 - Duplicate and modify this block -->
-            <div class="certificate-card">
-                <a href="#" class="certificate-image-container awareness-trigger" data-document="Foundations of Cybersecurity certificate">
-                    <img src="FC.jpg" alt="Foundations of Cybersecurity Certificate" class="certificate-image">
-                </a>
-                <div class="certificate-info">
-                    <h3>Foundations of Cybersecurity</h3>
-                    <p class="certificate-provider">Google Cybersecurity Certificate</p>
-                    <div class="certificate-skills">
-                        <span>Security Fundamentals</span>
-                        <span>Threat Landscape</span>
-						<span>Security Domains</span>
-                    </div>
-                    <div class="certificate-actions">
-                        <a href="#" class="btn btn-view awareness-trigger" data-document="Foundations of Cybersecurity certificate">View Full</a>
-                        <a href="#" class="btn awareness-trigger" data-document="Foundations of Cybersecurity certificate PDF">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-            
-           <div class="certificate-card">
-                <a href="#" class="certificate-image-container awareness-trigger" data-document="Detection and Response certificate">
-                    <img src="DR.jpg" alt="Foundations of Cybersecurity Certificate" class="certificate-image">
-                </a>
-                <div class="certificate-info">
-                       <h3>Detection and Response</h3>
-                    <p class="certificate-provider">Google Cybersecurity Certificate</p>
-                    <div class="certificate-skills">
-                         <span>Incident Detection</span>
-                         <span>Response Procedures</span>
-                         <span>SIEM Basics</span>
-                    </div>
-                    <div class="certificate-actions">
-                        <a href="#" class="btn btn-view awareness-trigger" data-document="Detection and Response certificate">View Full</a>
-                        <a href="#" class="btn awareness-trigger" data-document="Detection and Response certificate PDF">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-            <div class="certificate-card">
-                <a href="#" class="certificate-image-container awareness-trigger" data-document="Linux and SQL certificate">
-                    <img src="LS.jpg" alt="Foundations of Cybersecurity Certificate" class="certificate-image">
-                </a>
-                <div class="certificate-info">
-                    <h3>Linux and SQL</h3>
-                    <p class="certificate-provider">Google Cybersecurity Certificate</p>
-                    <div class="certificate-skills">
-                        <span>Linux Administration</span>
-                        <span>Database Security</span>
-                        <span>Command Line</span>
-                    </div>
-                    <div class="certificate-actions">
-                        <a href="#" class="btn btn-view awareness-trigger" data-document="Linux and SQL certificate">View Full</a>
-                        <a href="#" class="btn awareness-trigger" data-document="Linux and SQL certificate PDF">Download PDF</a>
-                    </div>
-                </div>
-				
-            </div>
-			<div class="certificate-card">
-                <a href="#" class="certificate-image-container awareness-trigger" data-document="Networks and Network Security certificate">
-                    <img src="NNS.jpg" alt="Foundations of Cybersecurity Certificate" class="certificate-image">
-                </a>
-                <div class="certificate-info">
-                    <h3>Networks and Network Security</h3>
-                    <p class="certificate-provider">Google Cybersecurity Certificate</p>
-                    <div class="certificate-skills">
-                        <span>Network Protocols</span>
-                        <span>Security Architecture</span>
-                        <span>Firewalls</span>
-                    </div>
-                    <div class="certificate-actions">
-                        <a href="#" class="btn btn-view awareness-trigger" data-document="Networks and Network Security certificate">View Full</a>
-                        <a href="#" class="btn awareness-trigger" data-document="Networks and Network Security certificate PDF">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-			<!-- Certificate 1 - Sample (Duplicate for each certificate) -->
-            <div class="certificate-card">
-                <a href="#" class="certificate-image-container awareness-trigger" data-document="Manage Security Risk certificate">
-                    <img src="MSR.jpg" alt="Assets, Threats and Vulnerabilities Certificate" class="certificate-image">
-                </a>
-                <div class="certificate-info">
-                    <h3>Manage Security Risk</h3>
-                    <p class="certificate-provider">Google Cybersecurity Certificate</p>
-                    <div class="certificate-skills">
-                        <span>Risk Management</span>
-                        <span>Security Policies</span>
-                        <span>Compliance</span>
-                    </div>
-                    <div class="certificate-actions">
-                        <a href="#" class="btn btn-view awareness-trigger" data-document="Manage Security Risk certificate">View Full</a>
-                        <a href="#" class="btn awareness-trigger" data-document="Manage Security Risk certificate PDF">Download PDF</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+                <div class="role-spotlight-grid">
+                    <article class="role-brief-card surface-card spotlight-card reveal" style="--stagger: 0;">
+                        <span class="card-index tabular-nums">Current Role · Client-Facing Leadership</span>
+                        <h3>Bridging Boardroom Risk With Software &amp; Hardware Defense</h3>
+                        <p>As <strong>Head of the Cybersecurity Department</strong> at a Systems Integrator company, I sit directly with executives, IT managers, and clinical/business teams across organizations to diagnose operational risk and architect integrated security stacks.</p>
+                        <p>From endpoint defense (<strong>EPP, EDR, XDR</strong>) to perimeter and network hardware (<strong>Next-Gen Firewalls</strong>, segmentation, and on-premises infrastructure), every recommendation is grounded in practical deployment, business continuity, and measurable risk reduction.</p>
+                        <div class="role-actions-row">
+                            <a href="/solutions" class="btn btn-primary">Explore Advisory &amp; Stack</a>
+                            <a href="#contact" class="btn btn-ghost">Request Consultation</a>
+                        </div>
+                    </article>
 
-    <!-- Tools Section -->
-    <section id="tools" class="section dark-section">
-        <div class="container">
-            <h2 class="section-title">Tools & Technologies</h2>
-            <div class="tools-grid">
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-shield-alt"></i>
+                    <div class="role-layers-grid">
+                        <article class="role-layer-card surface-card spotlight-card reveal" style="--stagger: 1;">
+                            <span class="card-index tabular-nums">01 · Client-Facing</span>
+                            <h4>Executive &amp; Org Advisory</h4>
+                            <p>Consult directly with different organizations to align technical security investments with business continuity and regulatory readiness.</p>
+                        </article>
+                        <article class="role-layer-card surface-card spotlight-card reveal" style="--stagger: 2;">
+                            <span class="card-index tabular-nums">02 · Software Security</span>
+                            <h4>EPP · EDR · XDR &amp; AppSec</h4>
+                            <p>Evaluate, size, and deploy endpoint protection, behavioral detection, cross-layer XDR, and AI-assisted code intelligence.</p>
+                        </article>
+                        <article class="role-layer-card surface-card spotlight-card reveal" style="--stagger: 3;">
+                            <span class="card-index tabular-nums">03 · Hardware &amp; Perimeter</span>
+                            <h4>Firewalls &amp; Network Defense</h4>
+                            <p>Architect Next-Gen Firewalls (NGFW), IPS/IDS rules, VLAN segmentation, and on-premises server/branch security.</p>
+                        </article>
+                        <article class="role-layer-card surface-card spotlight-card reveal" style="--stagger: 4;">
+                            <span class="card-index tabular-nums">04 · Build &amp; Automate</span>
+                            <h4>Platforms &amp; Integration</h4>
+                            <p>Deliver multi-org GRC &amp; AppSec platforms, Odoo ERP workflows, and AI chat automation that keep teams moving fast.</p>
+                        </article>
                     </div>
-                    <h3>CrowdStrike</h3>
-                    <p>Endpoint security evaluation and exposure while reviewing endpoint protection capabilities.</p>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-bug"></i>
-                    </div>
-                    <h3>Bitdefender</h3>
-                    <p>Endpoint protection assessment and practical exposure to security hardening workflows.</p>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
-                    <h3>SEQRITE & eScan</h3>
-                    <p>Endpoint security evaluation, testing, and deployment considerations for client suitability.</p>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-cloud"></i>
-                    </div>
-                    <h3>AWS & Cloudflare</h3>
-                    <p>Cloud infrastructure exposure, DNS management, and cloud security concepts for reliable online services.</p>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-cubes"></i>
-                    </div>
-                    <h3>Odoo & Odoo Studio</h3>
-                    <p>ERP configuration, business process design, and systems integration evaluation.</p>
-                </div>
-                <div class="tool-card">
-                    <div class="tool-icon">
-                        <i class="fas fa-comments"></i>
-                    </div>
-                    <h3>BotSailor & Chatflows</h3>
-                    <p>Chat automation, Messenger workflows, AI Agent implementation, and customer engagement automation.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <h3>KlinikaHub</h3>
-                    <p><strong>Healthcare SaaS | Cybersecurity | Privacy</strong></p>
-                    <p>Cloud-based clinic management system work focused on application security, data privacy, UAT, authentication, session management, and healthcare workflows.</p>
+        <!-- ================================================================
+             CORE OUTPUT PILLARS: WHAT I BUILD, AUTOMATE & SECURE
+             ================================================================ -->
+        <section id="outputs" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index tabular-nums">02</span>
+                    <div>
+                        <h2 class="section-title">What I Deliver</h2>
+                        <p class="section-subtitle">Tangible, production-focused outputs spanning software platforms, workflow automation, and full-stack cybersecurity.</p>
+                    </div>
                 </div>
-                <div class="project-card">
-                    <h3>Odoo Business Systems</h3>
-                    <p><strong>ERP | Systems Integration | Business Automation</strong></p>
-                    <p>Odoo configuration and Odoo Studio evaluation for multi-company setup, contact management, approval workflows, CRM concepts, and systems integration testing.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Odoo + Telavi Integration Analysis</h3>
-                    <p><strong>Systems Integration | Telephony | Architecture</strong></p>
-                    <p>Evaluated SIP, WebSockets and APIs for practical integration, maintainability, reliability, and technical feasibility between Odoo and Telavi.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Endpoint Security Evaluation</h3>
-                    <p><strong>Cybersecurity | Endpoint Security</strong></p>
-                    <p>Evaluated SEQRITE, CrowdStrike, Bitdefender, and eScan for endpoint protection, CIA triad, usability, deployment, and client suitability.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Healthcare Security & Privacy</h3>
-                    <p><strong>GRC | Data Privacy | Healthcare Security</strong></p>
-                    <p>Assessment of confidentiality, integrity, availability, privacy, authentication, auditability, access control, and regulatory awareness.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Social Media & Messenger Automation</h3>
-                    <p><strong>Social Media | Automation | Customer Engagement</strong></p>
-                    <p>Facebook Page management, Messenger automation, BotSailor chatflows, FAQ automation, keyword triggers, and comment-to-message workflows.</p>
-                </div>
-                <div class="project-card">
-                    <h3>BotSailor AI Agent</h3>
-                    <p><strong>AI Agent | Chat Automation | Customer Engagement</strong></p>
-                    <p>Hands-on implementation of BotSailor AI Agent for AI-assisted customer conversations, FAQ handling, automated responses and human handoff.</p>
+
+                <div class="outputs-grid">
+                    <article class="output-pillar surface-card spotlight-card reveal" style="--stagger: 0;">
+                        <div class="output-pillar-top">
+                            <span class="card-index tabular-nums">01 · Build</span>
+                            <h3>Platforms, Webpages &amp; Connected Systems</h3>
+                        </div>
+                        <p class="output-pillar-desc">I engineer multi-organization security platforms, custom static webpages with embedded chat experiences, and integrated ERP/telephony architectures tailored to operational realities.</p>
+                        <ul class="output-deliverables">
+                            <li><strong>Multi-org platforms:</strong> LINEXA &amp; LINXASEC built for multi-entity governance and code scanning</li>
+                            <li><strong>Web &amp; chatboxes:</strong> Fast, responsive webpages wired directly into live customer chatflows</li>
+                            <li><strong>Systems integration:</strong> Odoo ERP configuration, Studio workflows, and SIP/WebSocket/API analysis</li>
+                        </ul>
+                    </article>
+
+                    <article class="output-pillar surface-card spotlight-card reveal" style="--stagger: 1;">
+                        <div class="output-pillar-top">
+                            <span class="card-index tabular-nums">02 · Automate</span>
+                            <h3>AI Agents, Chatflows &amp; Operational Pipelines</h3>
+                        </div>
+                        <p class="output-pillar-desc">I eliminate repetitive manual bottlenecks by connecting conversational AI, social engagement triggers, approval routing, and automated security/compliance reporting.</p>
+                        <ul class="output-deliverables">
+                            <li><strong>AI &amp; Messenger flows:</strong> BotSailor AI Agents, keyword triggers, comment-to-DM &amp; human handoff</li>
+                            <li><strong>Risk &amp; audit automation:</strong> Automated ISO 27001/NIST mapping, FAIR EAL modeling &amp; gap tracking</li>
+                            <li><strong>Developer AI bridge:</strong> Copy-ready remediation prompts turning findings into instant AI coding fixes</li>
+                        </ul>
+                    </article>
+
+                    <article class="output-pillar surface-card spotlight-card reveal" style="--stagger: 2;">
+                        <div class="output-pillar-top">
+                            <span class="card-index tabular-nums">03 · Secure</span>
+                            <h3>Software, Hardware, GRC &amp; Privacy</h3>
+                        </div>
+                        <p class="output-pillar-desc">I protect organizations across endpoints, network hardware, and applications through hands-on architecture design, regulatory alignment, and UAT security validation.</p>
+                        <ul class="output-deliverables">
+                            <li><strong>Endpoint &amp; perimeter:</strong> EPP, EDR, XDR &amp; Next-Gen Firewalls across CrowdStrike, Bitdefender, SEQRITE &amp; eScan</li>
+                            <li><strong>AppSec &amp; missing controls:</strong> Auth, session revocation, backend authz &amp; LINXASEC Mind Map tracing</li>
+                            <li><strong>Privacy &amp; GRC readiness:</strong> Philippine DPA (RA 10173), GDPR, HIPAA, ISO 27001 &amp; NIST CSF 2.0</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Security, Privacy & Compliance Section -->
-    <section id="approach" class="section dark-section">
-        <div class="container">
-            <h2 class="section-title">Professional Approach</h2>
-            <div class="approach-grid">
-                <div class="approach-card">
-                    <span>01</span>
-                    <h3>Understand</h3>
-                    <p>Understand the business, users, systems, and requirements before recommending technical solutions.</p>
+        <!-- ================================================================
+             FLAGSHIP SUITE SHOWCASE: LINEXA & LINXASEC
+             ================================================================ -->
+        <section id="platforms" class="section flagship-section">
+            <div class="container">
+                <div class="flagship-header reveal">
+                    <div class="flagship-title-block">
+                        <span class="flagship-kicker">03 · Flagship Multi-Org Platforms · The LINEXA Ecosystem</span>
+                        <h2 class="flagship-headline">Built for multiple organizations. Ready for cloud or on-premises.</h2>
+                        <p class="flagship-lead">Both <strong>LINEXA</strong> and <strong>LINXASEC by LINEXA</strong> are engineered with multi-organization tenant isolation and flexible deployment—supporting multi-entity groups, managed security teams, and regulated organizations running in the cloud, private VPCs, or on-premises infrastructure.</p>
+                    </div>
+                    <div class="flagship-header-actions">
+                        <a href="/platforms" class="btn btn-primary">
+                            <span>Open Platform Deep-Dive</span>
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <button type="button" class="btn btn-ghost" id="open-suite-lightbox">Inspect Live Captures</button>
+                    </div>
                 </div>
-                <div class="approach-card">
-                    <span>02</span>
-                    <h3>Assess</h3>
-                    <p>Identify risks, weaknesses, dependencies, and technical constraints across systems and workflows.</p>
+
+                <!-- Multi-Organization & Deployment Architecture Bar -->
+                <div class="deployment-strip surface-card reveal">
+                    <div class="deployment-cell">
+                        <span class="deployment-label">Architecture</span>
+                        <strong class="deployment-value">Multi-Organization Scope</strong>
+                        <span class="deployment-note">Manage multiple companies, subsidiaries, client orgs, and in-house SaaS scopes from one console.</span>
+                    </div>
+                    <div class="deployment-cell">
+                        <span class="deployment-label">Deployment</span>
+                        <strong class="deployment-value">Cloud · Hybrid · On-Premises</strong>
+                        <span class="deployment-note">Deployable as SaaS, self-hosted private cloud, or on-premises for strict data residency &amp; internal networks.</span>
+                    </div>
+                    <div class="deployment-cell">
+                        <span class="deployment-label">Access Control</span>
+                        <strong class="deployment-value">Role &amp; Tenant Isolation</strong>
+                        <span class="deployment-note">Organization-level separation, role-based permissions, and scoped audit visibility per entity.</span>
+                    </div>
+                    <div class="deployment-cell">
+                        <span class="deployment-label">Output Focus</span>
+                        <strong class="deployment-value">Reports, FAIR EAL &amp; Prompts</strong>
+                        <span class="deployment-note">Executive readiness reports, financial risk projections, and AI-ready code remediation prompts.</span>
+                    </div>
                 </div>
-                <div class="approach-card">
-                    <span>03</span>
-                    <h3>Design</h3>
-                    <p>Develop practical technology and security solutions that support maintainability and operational goals.</p>
+
+                <!-- Dual Live Platform Preview Frames (Both Real Captures Immediately Visible) -->
+                <div class="suite-preview-grid reveal">
+                    <!-- Platform 1: LINEXA -->
+                    <article class="platform-showcase surface-card is-selected" id="card-preview-linexa" data-suite-card="linexa">
+                        <div class="platform-window-bar">
+                            <div class="platform-window-title">
+                                <span class="brand-accent-mark mark-indigo" aria-hidden="true"></span>
+                                <span>LINEXA · Multi-Org GRC, Privacy &amp; FAIR Risk</span>
+                            </div>
+                            <button type="button" class="window-expand-btn" data-lightbox-open="linexa" aria-label="Expand LINEXA dashboard screenshot">
+                                <span>Expand</span>
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="platform-media-btn" data-lightbox-open="linexa" aria-label="Open fullscreen LINEXA dashboard capture">
+                            <div class="img-fallback" aria-hidden="true"><span>LINEXA</span></div>
+                            <img
+                                src="/assets/aistudio/Lynexa_12f44137.png"
+                                alt="LINEXA multi-organization GRC Dashboard showing ISO 27001:2022 to NIST CSF 2.0 to FAIR multi-framework mapping and Expected Annual Loss projection"
+                                class="platform-screenshot"
+                                referrerpolicy="no-referrer"
+                                loading="eager"
+                            >
+                        </button>
+                        <div class="platform-card-footer">
+                            <div>
+                                <h3>LINEXA</h3>
+                                <p>Manage compliance. Protect data. Quantify risk across organizations.</p>
+                            </div>
+                            <a href="/platforms?suite=linexa#suite-deepdive" class="suite-focus-btn is-active">Explore 9 Capabilities</a>
+                        </div>
+                    </article>
+
+                    <!-- Platform 2: LINXASEC by LINEXA -->
+                    <article class="platform-showcase surface-card" id="card-preview-linxasec" data-suite-card="linxasec">
+                        <div class="platform-window-bar">
+                            <div class="platform-window-title">
+                                <span class="brand-accent-mark mark-crimson" aria-hidden="true"></span>
+                                <span>LINXASEC by LINEXA · Multi-Org AppSec AI</span>
+                            </div>
+                            <button type="button" class="window-expand-btn" data-lightbox-open="linxasec" aria-label="Expand LINXASEC mind map screenshot">
+                                <span>Expand</span>
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <button type="button" class="platform-media-btn" data-lightbox-open="linxasec" aria-label="Open fullscreen LINXASEC Application Mind Map capture">
+                            <div class="img-fallback" aria-hidden="true"><span>LINXASEC</span></div>
+                            <img
+                                src="/assets/aistudio/image_83ce137d.png"
+                                alt="LINXASEC by LINEXA Application Mind Map showing multi-org selector, repository graph, route relationships, CWE-287 finding, and AI remediation trigger"
+                                class="platform-screenshot"
+                                referrerpolicy="no-referrer"
+                                loading="eager"
+                            >
+                        </button>
+                        <div class="platform-card-footer">
+                            <div>
+                                <h3>LINXASEC by LINEXA</h3>
+                                <p>See the code. Understand the risk. Secure every application.</p>
+                            </div>
+                            <a href="/platforms?suite=linxasec#suite-deepdive" class="suite-focus-btn">Explore 7 Capabilities</a>
+                        </div>
+                    </article>
                 </div>
-                <div class="approach-card">
-                    <span>04</span>
-                    <h3>Integrate</h3>
-                    <p>Connect systems, platforms, and workflows for reliable business automation and data flow.</p>
-                </div>
-                <div class="approach-card">
-                    <span>05</span>
-                    <h3>Automate</h3>
-                    <p>Identify repetitive processes improved through automation, chatflows, and AI-assisted customer workflows.</p>
-                </div>
-                <div class="approach-card">
-                    <span>06</span>
-                    <h3>Test & Improve</h3>
-                    <p>Validate functionality, security, usability, and continuously improve the solution with real feedback.</p>
+
+                <div class="platforms-preview-cta surface-card reveal">
+                    <p><strong>Want the full technical breakdown?</strong> Explore interactive capabilities, FAIR financial exposure snapshots, AI remediation prompt examples, and Cloud vs. On-Premises topologies on the dedicated Platforms page.</p>
+                    <a href="/platforms" class="btn btn-primary btn-sm">Launch Interactive Explorer</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- What I Bring Section -->
-    <section id="bring" class="section">
-        <div class="container">
-            <h2 class="section-title">What I Bring</h2>
-            <div class="capability-grid">
-                <div class="capability-card">
-                    <h3>Security Mindset</h3>
-                    <p>I consider confidentiality, integrity, availability, privacy, and risk when evaluating technology solutions.</p>
+        <!-- Featured Projects & Delivered Work Bento Grid -->
+        <section id="projects" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index tabular-nums">04</span>
+                    <div>
+                        <h2 class="section-title">Selected Work &amp; Concrete Outputs</h2>
+                        <p class="section-subtitle">Real systems built, automated workflows deployed, and software/hardware security validations delivered across organizations.</p>
+                    </div>
                 </div>
-                <div class="capability-card">
-                    <h3>Systems Thinking</h3>
-                    <p>I understand how applications, infrastructure, users, business processes, and integrations affect one another.</p>
-                </div>
-                <div class="capability-card">
-                    <h3>Automation Mindset</h3>
-                    <p>I look for repetitive processes that can be simplified through workflows, chat automation, APIs, and practical AI-assisted tools.</p>
-                </div>
-                <div class="capability-card">
-                    <h3>Practical Engineering</h3>
-                    <p>I focus on solutions that can actually be implemented, maintained, tested, and supported in real environments.</p>
-                </div>
-                <div class="capability-card">
-                    <h3>Business Awareness</h3>
-                    <p>I consider not only whether technology works, but whether it makes sense for organizational goals and operations.</p>
+
+                <div class="bento-projects-grid">
+                    <article class="project-card project-featured project-highlight-linexa spotlight-card reveal" data-project="linexa">
+                        <div class="project-meta">Multi-Org Platform · Cloud &amp; On-Prem · GRC &amp; FAIR</div>
+                        <h3>LINEXA</h3>
+                        <p>Multi-organization governance, risk, compliance, and data privacy platform mapping ISO/IEC 27001:2022, NIST CSF 2.0, RA 10173, GDPR, HIPAA, and FAIR Estimated Annual Loss (EAL) projections—deployable across cloud or on-premises infrastructure.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Live multi-org GRC workspace, FAIR financial exposure engine, audit &amp; policy hub</div>
+                        <div class="project-card-actions">
+                            <button type="button" class="project-inspect-btn" data-project-open="linexa">
+                                <span>Inspect Output</span>
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <a href="/platforms?suite=linexa#suite-deepdive" class="project-jump-link">Deep-Dive</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="klinikahub">
+                        <div class="project-meta">Healthcare SaaS · Security &amp; UAT</div>
+                        <h3>KlinikaHub</h3>
+                        <p>Cloud-based clinic management system engagement covering application security validation, data privacy alignment, UAT, authentication, session management, and clinical billing/PhilHealth workflows.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Security &amp; UAT validation findings across clinical, lab &amp; billing modules</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="klinikahub">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
+
+                    <article class="project-card project-featured project-highlight-linxasec spotlight-card reveal" data-project="linxasec">
+                        <div class="project-meta">Multi-Org Platform · Cloud &amp; On-Prem · AI AppSec</div>
+                        <h3>LINXASEC by LINEXA</h3>
+                        <p>Multi-organization AI application security platform that scans GitHub repositories, traces full-stack architecture in an interactive mind map, detects missing controls, and turns vulnerabilities into copy-ready AI remediation prompts.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Interactive security mind maps, executive PDF/board reports &amp; AI remediation prompts</div>
+                        <div class="project-card-actions">
+                            <button type="button" class="project-inspect-btn" data-project-open="linxasec">
+                                <span>Inspect Output</span>
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                    <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <a href="/platforms?suite=linxasec#suite-deepdive" class="project-jump-link">Deep-Dive</a>
+                        </div>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="botsailor-ai">
+                        <div class="project-meta">AI Agent · Chat Automation · Engagement</div>
+                        <h3>BotSailor AI Agent &amp; Chatflows</h3>
+                        <p>Designed and deployed conversational AI Agent workflows and static webpage chatboxes for automated FAQ handling, customer qualification, lead capture, and structured human handoff.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Live automated chat workflows &amp; AI-assisted customer routing</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="botsailor-ai">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="social-automation">
+                        <div class="project-meta">Social Media · Workflow Automation</div>
+                        <h3>Social Media &amp; Messenger Automation</h3>
+                        <p>Automated Facebook Page and Instagram customer engagement with BotSailor keyword triggers, structured FAQ menus, and comment-to-message conversion pipelines.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Comment-to-DM funnels &amp; automated 24/7 inquiry responses</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="social-automation">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="odoo-systems">
+                        <div class="project-meta">ERP · Systems Integration · Business Automation</div>
+                        <h3>Odoo Business Systems</h3>
+                        <p>Odoo configuration and Odoo Studio evaluation for multi-company setups, contact management, approval workflows, CRM structuring, and systems integration testing.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Multi-company ERP blueprint &amp; automated approval routing</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="odoo-systems">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="odoo-telavi">
+                        <div class="project-meta">Systems Integration · Telephony · Architecture</div>
+                        <h3>Odoo + Telavi Integration Analysis</h3>
+                        <p>Evaluated SIP, WebSockets, and REST APIs for practical telephony integration, maintainability, reliability, and technical feasibility between Odoo and Telavi.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Technical architecture feasibility &amp; integration specification</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="odoo-telavi">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="endpoint-eval">
+                        <div class="project-meta">Cybersecurity · EPP · EDR · XDR &amp; Hardware</div>
+                        <h3>EPP, EDR, XDR &amp; Perimeter Security</h3>
+                        <p>Client-facing architecture and comparative evaluation of SEQRITE, CrowdStrike, Bitdefender, eScan, and Next-Gen Firewalls for full-stack software and hardware protection.</p>
+                        <div class="project-output-line"><strong>Output:</strong> Software/hardware evaluation matrix &amp; client deployment blueprint</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="endpoint-eval">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
+
+                    <article class="project-card spotlight-card reveal" data-project="healthcare-privacy">
+                        <div class="project-meta">GRC · Data Privacy · Healthcare Security</div>
+                        <h3>Healthcare Security &amp; Privacy</h3>
+                        <p>Assessment of confidentiality, integrity, availability, patient privacy, authentication, auditability, access control, and regulatory alignment (RA 10173, HIPAA, HL7).</p>
+                        <div class="project-output-line"><strong>Output:</strong> Access segmentation &amp; privacy compliance gap assessment</div>
+                        <button type="button" class="project-inspect-btn" data-project-open="healthcare-privacy">
+                            <span>Inspect Output</span>
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- What I Can Deliver Section -->
-    <section id="deliver" class="section dark-section">
-        <div class="container">
-            <h2 class="section-title">What I Can Deliver</h2>
-            <div class="deliver-grid">
-                <div class="deliver-card">
-                    <h3>Secure Technology Solutions</h3>
-                    <p>Security assessment, application security, endpoint security, and security improvement.</p>
+        <!-- Technical Expertise & Tools Section -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header-split reveal">
+                    <div class="section-header">
+                        <span class="section-index tabular-nums">05</span>
+                        <div>
+                            <h2 class="section-title">Technical Expertise &amp; Stack</h2>
+                            <p class="section-subtitle">Eleven core domains uniting software/hardware security, governance, systems integration, and workflow automation.</p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Domain Filter Controls -->
+                    <div class="filter-bar" role="tablist" aria-label="Filter expertise domains">
+                        <button type="button" class="filter-btn is-active" data-skill-filter="all" role="tab" aria-selected="true">All Domains</button>
+                        <button type="button" class="filter-btn" data-skill-filter="security" role="tab" aria-selected="false">Security &amp; GRC</button>
+                        <button type="button" class="filter-btn" data-skill-filter="integration" role="tab" aria-selected="false">Build &amp; Cloud</button>
+                        <button type="button" class="filter-btn" data-skill-filter="automation" role="tab" aria-selected="false">Automation &amp; AI</button>
+                        <button type="button" class="filter-btn" data-skill-filter="qa" role="tab" aria-selected="false">Healthcare &amp; QA</button>
+                    </div>
                 </div>
-                <div class="deliver-card">
-                    <h3>Integrated Business Systems</h3>
-                    <p>Connecting business applications, SaaS platforms, APIs, and workflows.</p>
+
+                <div class="expertise-grid" id="expertise-grid">
+                    <article class="expertise-card spotlight-card reveal" data-category="security">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">01</span>
+                            <h3>Cybersecurity (Software &amp; Hardware)</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>EPP, EDR &amp; XDR architecture</li>
+                            <li>Next-Gen Firewalls (NGFW)</li>
+                            <li>Security posture assessment</li>
+                            <li>Vulnerability assessment</li>
+                            <li>Endpoint hardening &amp; control</li>
+                            <li>Client-facing risk advisory</li>
+                            <li>Threat identification</li>
+                            <li>Security controls design</li>
+                            <li>Incident response fundamentals</li>
+                            <li>Security monitoring concepts</li>
+                            <li>CIA Triad</li>
+                            <li>MITRE ATT&amp;CK familiarity</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="security">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">02</span>
+                            <h3>GRC &amp; Data Privacy</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Governance, risk &amp; compliance</li>
+                            <li>Data privacy and protection</li>
+                            <li>Data Protection Officer functions</li>
+                            <li>Philippine Data Privacy Act of 2012</li>
+                            <li>National Privacy Commission awareness</li>
+                            <li>Privacy governance</li>
+                            <li>Risk management &amp; FAIR analysis</li>
+                            <li>ISO/IEC 27001:2022 &amp; NIST CSF 2.0</li>
+                            <li>Compliance documentation</li>
+                            <li>Audit readiness</li>
+                            <li>HIPAA Security Rule &amp; GDPR</li>
+                            <li>HL7 security considerations</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="integration">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">03</span>
+                            <h3>IT Infrastructure &amp; Hardware</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Hardware firewall &amp; perimeter</li>
+                            <li>VLAN &amp; network segmentation</li>
+                            <li>TCP/IP &amp; DNS networking</li>
+                            <li>Network security architecture</li>
+                            <li>Cloud &amp; on-prem infrastructure</li>
+                            <li>Server &amp; endpoint deployment</li>
+                            <li>Hardware &amp; software troubleshooting</li>
+                            <li>IT support &amp; client-site rollout</li>
+                            <li>Branch connectivity &amp; hardening</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="integration">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">04</span>
+                            <h3>Systems Integration</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Systems integration</li>
+                            <li>SaaS integration</li>
+                            <li>Chatbox / chatflow integration</li>
+                            <li>Third-party integration</li>
+                            <li>Business process integration</li>
+                            <li>Workflow integration</li>
+                            <li>Telephony integration</li>
+                            <li>Odoo integration and evaluation</li>
+                            <li>Cloud application integration</li>
+                            <li>Integration feasibility assessment</li>
+                            <li>Technical architecture analysis</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="integration">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">05</span>
+                            <h3>Cloud &amp; SaaS</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>AWS exposure</li>
+                            <li>Cloud-based applications</li>
+                            <li>Multi-org SaaS architecture</li>
+                            <li>Cloud &amp; on-prem security</li>
+                            <li>Domain management</li>
+                            <li>DNS</li>
+                            <li>Cloudflare</li>
+                            <li>Cloud application troubleshooting</li>
+                            <li>Cloud-hosted healthcare applications</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="qa">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">06</span>
+                            <h3>Healthcare Technology</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Healthcare IT / information systems</li>
+                            <li>Cloud-based clinic management systems</li>
+                            <li>Patient management</li>
+                            <li>Appointment scheduling</li>
+                            <li>Pharmacy and laboratory workflows</li>
+                            <li>Clinical consultation support</li>
+                            <li>Billing, cashier, and financial reporting</li>
+                            <li>PhilHealth workflows</li>
+                            <li>Queuing and healthcare SaaS</li>
+                            <li>Patient data security and privacy</li>
+                            <li>UAT and application security</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="automation">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">07</span>
+                            <h3>Automation &amp; Digital Solutions</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Workflow automation</li>
+                            <li>Chat automation</li>
+                            <li>Messenger automation</li>
+                            <li>Chatbots</li>
+                            <li>BotSailor</li>
+                            <li>JavaScript automation</li>
+                            <li>Customer communication automation</li>
+                            <li>FAQ automation</li>
+                            <li>Social media automation</li>
+                            <li>Business process automation</li>
+                            <li>Customer engagement automation</li>
+                            <li>Digital workflow automation</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="automation">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">08</span>
+                            <h3>AI Agent &amp; Intelligent Chat Automation</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>BotSailor AI Agent</li>
+                            <li>AI-powered chat responses</li>
+                            <li>AI customer conversations</li>
+                            <li>AI-assisted FAQ responses</li>
+                            <li>Customer inquiry handling</li>
+                            <li>Conversational chat automation</li>
+                            <li>Customer engagement automation</li>
+                            <li>Chatflow integration</li>
+                            <li>Human handoff</li>
+                            <li>Customer information collection</li>
+                            <li>Automated customer assistance</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="automation">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">09</span>
+                            <h3>Social Media &amp; Digital Engagement</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Facebook Page management</li>
+                            <li>Instagram business management</li>
+                            <li>Social media content planning</li>
+                            <li>Customer engagement</li>
+                            <li>Messenger management</li>
+                            <li>Comment management</li>
+                            <li>Automated responses</li>
+                            <li>FAQ management</li>
+                            <li>Digital marketing technology</li>
+                            <li>Audience engagement</li>
+                            <li>Lead generation workflows</li>
+                            <li>Messenger automation</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="automation">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">10</span>
+                            <h3>Chatflow &amp; Customer Automation</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>Facebook Messenger</li>
+                            <li>BotSailor chatflows</li>
+                            <li>Automated replies</li>
+                            <li>Keyword triggers</li>
+                            <li>FAQ flows</li>
+                            <li>Follow-up buttons</li>
+                            <li>Comment-to-message automation</li>
+                            <li>Customer qualification</li>
+                            <li>Lead capture</li>
+                            <li>Customer routing</li>
+                            <li>Automated notifications</li>
+                            <li>Human handoff</li>
+                        </ul>
+                    </article>
+
+                    <article class="expertise-card spotlight-card reveal" data-category="qa">
+                        <div class="expertise-card-top">
+                            <span class="card-index tabular-nums">11</span>
+                            <h3>QA &amp; Security Testing</h3>
+                        </div>
+                        <ul class="expertise-list">
+                            <li>User acceptance testing</li>
+                            <li>Functional testing</li>
+                            <li>Security testing</li>
+                            <li>Test case development</li>
+                            <li>Authentication testing</li>
+                            <li>Access control testing</li>
+                            <li>Session management testing</li>
+                            <li>Abuse case identification</li>
+                            <li>Application testing</li>
+                            <li>Security validation</li>
+                            <li>Audit logging awareness</li>
+                            <li>Data segmentation and access control</li>
+                        </ul>
+                    </article>
                 </div>
-                <div class="deliver-card">
-                    <h3>Customer Chat Automation</h3>
-                    <p>Messenger automation, chatflows, FAQ systems, automated responses, and customer information collection.</p>
-                </div>
-                <div class="deliver-card">
-                    <h3>BotSailor AI Agent Solutions</h3>
-                    <p>Practical use of AI Agent functionality for customer conversations and automated assistance.</p>
-                </div>
-                <div class="deliver-card">
-                    <h3>Social Media Technology</h3>
-                    <p>Facebook/Instagram management, Messenger workflows, customer engagement, and social media automation.</p>
-                </div>
-                <div class="deliver-card">
-                    <h3>Privacy & Compliance</h3>
-                    <p>Data privacy, security controls, risk management, and compliance documentation.</p>
-                </div>
-                <div class="deliver-card">
-                    <h3>Healthcare Technology</h3>
-                    <p>Secure and privacy-conscious technology solutions for healthcare workflows and SaaS operations.</p>
+
+                <!-- Tools & Platforms Sub-Grid -->
+                <div id="tools" class="tools-subsection reveal">
+                    <div class="subsection-bar">
+                        <h3>Tools &amp; Platforms</h3>
+                        <span class="subsection-meta">Security, cloud, ERP, and conversational automation ecosystem</span>
+                    </div>
+                    <div class="tools-grid">
+                        <div class="tool-item spotlight-card">
+                            <div class="tool-head">
+                                <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                                <h4>CrowdStrike</h4>
+                            </div>
+                            <p>Endpoint security evaluation and exposure while reviewing endpoint protection capabilities.</p>
+                        </div>
+                        <div class="tool-item spotlight-card">
+                            <div class="tool-head">
+                                <i class="fas fa-bug" aria-hidden="true"></i>
+                                <h4>Bitdefender</h4>
+                            </div>
+                            <p>Endpoint protection assessment and practical exposure to security hardening workflows.</p>
+                        </div>
+                        <div class="tool-item spotlight-card">
+                            <div class="tool-head">
+                                <i class="fas fa-user-shield" aria-hidden="true"></i>
+                                <h4>SEQRITE &amp; eScan</h4>
+                            </div>
+                            <p>Endpoint security evaluation, testing, and deployment considerations for client suitability.</p>
+                        </div>
+                        <div class="tool-item spotlight-card">
+                            <div class="tool-head">
+                                <i class="fas fa-cloud" aria-hidden="true"></i>
+                                <h4>AWS &amp; Cloudflare</h4>
+                            </div>
+                            <p>Cloud infrastructure exposure, DNS management, and cloud security concepts for reliable online services.</p>
+                        </div>
+                        <div class="tool-item spotlight-card">
+                            <div class="tool-head">
+                                <i class="fas fa-cubes" aria-hidden="true"></i>
+                                <h4>Odoo &amp; Odoo Studio</h4>
+                            </div>
+                            <p>ERP configuration, business process design, and systems integration evaluation.</p>
+                        </div>
+                        <div class="tool-item spotlight-card">
+                            <div class="tool-head">
+                                <i class="fas fa-comments" aria-hidden="true"></i>
+                                <h4>BotSailor &amp; Chatflows</h4>
+                            </div>
+                            <p>Chat automation, Messenger workflows, AI Agent implementation, and customer engagement automation.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skill Maturity Section -->
-    <section id="maturity" class="section">
-        <div class="container">
-            <h2 class="section-title">Skill Maturity</h2>
-            <div class="maturity-grid">
-                <div class="maturity-card">
-                    <h3>Hands-On / Practical Experience</h3>
-                    <ul>
-                        <li>IT Support</li>
-                        <li>Systems Integration</li>
-                        <li>Data Privacy</li>
-                        <li>SaaS / Healthcare Technology</li>
-                        <li>Technical Documentation</li>
-                        <li>Business Process Analysis</li>
-                        <li>Technology Evaluation</li>
-                        <li>Social Media Technology</li>
-                        <li>Messenger Automation</li>
-                        <li>BotSailor</li>
-                        <li>Chatflow Automation</li>
-                        <li>BotSailor AI Agent</li>
-                    </ul>
+        <!-- About, Methodology & Skill Maturity Section -->
+        <section id="about" class="section section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index tabular-nums">06</span>
+                    <div>
+                        <h2 class="section-title">About, Approach &amp; Foundations</h2>
+                        <p class="section-subtitle">Combining Cybersecurity Department leadership, Systems Integration, automation, and software engineering.</p>
+                    </div>
                 </div>
-                <div class="maturity-card">
-                    <h3>Developing / Expanding</h3>
-                    <ul>
-                        <li>Cybersecurity</li>
-                        <li>GRC</li>
-                        <li>ISO 27001</li>
-                        <li>Security Assessment</li>
-                        <li>Cloud Security</li>
-                        <li>AI-Assisted Automation</li>
-                        <li>Static webpage & chatflow work</li>
-                    </ul>
+
+                <div class="about-grid">
+                    <div class="about-narrative reveal">
+                        <p>I am a Computer Engineering graduate currently serving as <strong>Head of the Cybersecurity Department at a Systems Integrator company</strong>, and creator of the multi-organization platforms <strong>LINEXA</strong> and <strong>LINXASEC by LINEXA</strong>.</p>
+                        <p>In my day-to-day leadership role, I work client-facing with executives and technical teams across different organizations—helping strengthen their business across both software and hardware layers, from <strong>EPP, EDR, and XDR</strong> to <strong>Next-Gen Firewalls</strong>, network segmentation, and cloud/on-premises hardening.</p>
+                        <p>Alongside advisory and department leadership, I build custom platforms, static webpages with embedded chatboxes, BotSailor AI chatflows, and ERP/telephony integrations—delivering practical outputs organizations can deploy, audit, and scale immediately.</p>
+                    </div>
+
+                    <div class="education-panel surface-card reveal" style="--stagger: 1;">
+                        <h3 class="panel-heading">Education &amp; Credentials</h3>
+                        <ul class="credential-list">
+                            <li class="credential-item">
+                                <span class="credential-title">Bachelor of Science in Computer Engineering</span>
+                                <span class="credential-meta">Academic Foundation · Systems &amp; Architecture</span>
+                            </li>
+                            <li class="credential-item">
+                                <span class="credential-title">Google Cybersecurity Certificate</span>
+                                <span class="credential-meta">Security Operations · Risk · Detection &amp; Response</span>
+                            </li>
+                            <li class="credential-item">
+                                <span class="credential-title">Google IT Support Professional Certificate</span>
+                                <span class="credential-meta">Networking · Infrastructure · Troubleshooting</span>
+                            </li>
+                            <li class="credential-item">
+                                <span class="credential-title">Ongoing Professional Development</span>
+                                <span class="credential-meta">GRC &amp; ISO 27001 Training · CompTIA Security+ Preparation</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="maturity-card">
-                    <h3>Working Knowledge / Familiarity</h3>
-                    <ul>
-                        <li>MITRE ATT&CK</li>
-                        <li>HIPAA Security Rule</li>
-                        <li>HL7 Security Considerations</li>
-                        <li>SIP / WebSocket Integration</li>
-                        <li>Advanced Security Testing</li>
-                        <li>Broader AI Agent Concepts</li>
-                    </ul>
+
+                <!-- Integrated Methodology & Maturity Tabs -->
+                <div class="methodology-subblock reveal">
+                    <div class="subsection-bar">
+                        <h3>How I Work &amp; Skill Depth</h3>
+                        <div class="filter-bar" role="tablist" aria-label="Methodology views">
+                            <button type="button" class="filter-btn is-active" data-method-tab="process" role="tab" aria-selected="true">Approach</button>
+                            <button type="button" class="filter-btn" data-method-tab="mindset" role="tab" aria-selected="false">Mindset</button>
+                            <button type="button" class="filter-btn" data-method-tab="maturity" role="tab" aria-selected="false">Skill Maturity</button>
+                        </div>
+                    </div>
+
+                    <!-- Panel 1: Approach -->
+                    <div class="method-panel is-active" data-method-panel="process" role="tabpanel">
+                        <div class="method-grid-3">
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">01</span>
+                                <h4>Understand</h4>
+                                <p>Understand the business, users, systems, and requirements before recommending technical solutions.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">02</span>
+                                <h4>Assess</h4>
+                                <p>Identify risks, weaknesses, dependencies, and technical constraints across systems and workflows.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">03</span>
+                                <h4>Build &amp; Design</h4>
+                                <p>Develop practical platforms, webpages, and security architectures built for maintainability.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">04</span>
+                                <h4>Integrate</h4>
+                                <p>Connect systems, SaaS platforms, APIs, and workflows for reliable cross-system data flow.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">05</span>
+                                <h4>Automate</h4>
+                                <p>Transform repetitive processes into streamlined chatflows, AI agents, and automated reporting.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">06</span>
+                                <h4>Test &amp; Improve</h4>
+                                <p>Validate functionality, security, and usability, continuously refining with real feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Mindset -->
+                    <div class="method-panel" data-method-panel="mindset" role="tabpanel" hidden>
+                        <div class="method-grid-3">
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">01</span>
+                                <h4>Security Mindset</h4>
+                                <p>I evaluate confidentiality, integrity, availability, privacy, and risk across every architecture.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">02</span>
+                                <h4>Systems Thinking</h4>
+                                <p>I understand how applications, infrastructure, users, business processes, and integrations interact.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">03</span>
+                                <h4>Automation Mindset</h4>
+                                <p>I spot repetitive manual tasks and replace them with chat automation, APIs, and AI-assisted flows.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">04</span>
+                                <h4>Practical Engineering</h4>
+                                <p>I focus on outputs that can be deployed, maintained, tested, and supported in real environments.</p>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">05</span>
+                                <h4>Business Awareness</h4>
+                                <p>I align technical execution with operational continuity, compliance obligations, and growth goals.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Skill Maturity -->
+                    <div class="method-panel" data-method-panel="maturity" role="tabpanel" hidden>
+                        <div class="method-grid-3">
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">Tier 1</span>
+                                <h4>Hands-On / Practical Experience</h4>
+                                <ul class="expertise-list">
+                                    <li>IT Support</li>
+                                    <li>Systems Integration</li>
+                                    <li>Data Privacy</li>
+                                    <li>SaaS / Healthcare Technology</li>
+                                    <li>Technical Documentation</li>
+                                    <li>Business Process Analysis</li>
+                                    <li>Technology Evaluation</li>
+                                    <li>Social Media Technology</li>
+                                    <li>Messenger Automation</li>
+                                    <li>BotSailor</li>
+                                    <li>Chatflow Automation</li>
+                                    <li>BotSailor AI Agent</li>
+                                </ul>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">Tier 2</span>
+                                <h4>Developing / Expanding</h4>
+                                <ul class="expertise-list">
+                                    <li>Cybersecurity</li>
+                                    <li>GRC &amp; FAIR Risk</li>
+                                    <li>ISO 27001</li>
+                                    <li>Security Assessment</li>
+                                    <li>Cloud &amp; On-Prem Security</li>
+                                    <li>AI-Assisted Automation</li>
+                                    <li>Static webpage &amp; chatflow work</li>
+                                </ul>
+                            </div>
+                            <div class="surface-card spotlight-card">
+                                <span class="card-index tabular-nums">Tier 3</span>
+                                <h4>Working Knowledge / Familiarity</h4>
+                                <ul class="expertise-list">
+                                    <li>MITRE ATT&amp;CK</li>
+                                    <li>HIPAA Security Rule</li>
+                                    <li>HL7 Security Considerations</li>
+                                    <li>SIP / WebSocket Integration</li>
+                                    <li>Advanced Security Testing</li>
+                                    <li>Broader AI Agent Concepts</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Incident Journal Section -->
-    <section id="journal" class="section">
-        <div class="container">
-            <h2 class="section-title">Incident Journal</h2>
-            <div class="journal-content">
-                <p>Below you can find documentation of security incidents I've analyzed and worked on:</p>
-                
-                <div class="journal-entries">
-                    <!-- Example entry - replace with your actual content -->
-                    <div class="journal-entry">
+        <!-- Certifications & Incident Journal Section -->
+        <section id="certificates" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index tabular-nums">07</span>
+                    <div>
+                        <h2 class="section-title">Certifications &amp; Incident Journal</h2>
+                        <p class="section-subtitle">Google Cybersecurity Certificate coursework and incident documentation. Document triggers include an interactive security awareness check.</p>
+                    </div>
+                </div>
+
+                <div class="certificates-grid">
+                    <article class="certificate-card spotlight-card reveal">
+                        <a href="#" class="certificate-media awareness-trigger" data-document="Assets, Threats &amp; Vulnerabilities certificate">
+                            <div class="img-fallback" aria-hidden="true"><span>ATV</span></div>
+                            <img src="ATV.jpg" alt="Assets, Threats and Vulnerabilities Certificate" class="certificate-image" referrerpolicy="no-referrer" loading="lazy">
+                        </a>
+                        <div class="certificate-body">
+                            <div class="project-meta">Google Cybersecurity Certificate · Course 06</div>
+                            <h3>Assets, Threats &amp; Vulnerabilities</h3>
+                            <p class="certificate-skills-line">Risk Assessment · Vulnerability Management · Threat Analysis</p>
+                            <div class="certificate-actions">
+                                <a href="#" class="btn btn-primary btn-sm awareness-trigger" data-document="Assets, Threats &amp; Vulnerabilities certificate">View Full</a>
+                                <a href="#" class="btn btn-ghost btn-sm awareness-trigger" data-document="Assets, Threats &amp; Vulnerabilities certificate PDF">Download PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="certificate-card spotlight-card reveal">
+                        <a href="#" class="certificate-media awareness-trigger" data-document="Foundations of Cybersecurity certificate">
+                            <div class="img-fallback" aria-hidden="true"><span>FC</span></div>
+                            <img src="FC.jpg" alt="Foundations of Cybersecurity Certificate" class="certificate-image" referrerpolicy="no-referrer" loading="lazy">
+                        </a>
+                        <div class="certificate-body">
+                            <div class="project-meta">Google Cybersecurity Certificate · Course 01</div>
+                            <h3>Foundations of Cybersecurity</h3>
+                            <p class="certificate-skills-line">Security Fundamentals · Threat Landscape · Security Domains</p>
+                            <div class="certificate-actions">
+                                <a href="#" class="btn btn-primary btn-sm awareness-trigger" data-document="Foundations of Cybersecurity certificate">View Full</a>
+                                <a href="#" class="btn btn-ghost btn-sm awareness-trigger" data-document="Foundations of Cybersecurity certificate PDF">Download PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="certificate-card spotlight-card reveal">
+                        <a href="#" class="certificate-media awareness-trigger" data-document="Detection and Response certificate">
+                            <div class="img-fallback" aria-hidden="true"><span>DR</span></div>
+                            <img src="DR.jpg" alt="Detection and Response Certificate" class="certificate-image" referrerpolicy="no-referrer" loading="lazy">
+                        </a>
+                        <div class="certificate-body">
+                            <div class="project-meta">Google Cybersecurity Certificate · Course 07</div>
+                            <h3>Detection and Response</h3>
+                            <p class="certificate-skills-line">Incident Detection · Response Procedures · SIEM Basics</p>
+                            <div class="certificate-actions">
+                                <a href="#" class="btn btn-primary btn-sm awareness-trigger" data-document="Detection and Response certificate">View Full</a>
+                                <a href="#" class="btn btn-ghost btn-sm awareness-trigger" data-document="Detection and Response certificate PDF">Download PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="certificate-card spotlight-card reveal">
+                        <a href="#" class="certificate-media awareness-trigger" data-document="Linux and SQL certificate">
+                            <div class="img-fallback" aria-hidden="true"><span>LS</span></div>
+                            <img src="LS.jpg" alt="Linux and SQL Certificate" class="certificate-image" referrerpolicy="no-referrer" loading="lazy">
+                        </a>
+                        <div class="certificate-body">
+                            <div class="project-meta">Google Cybersecurity Certificate · Course 04</div>
+                            <h3>Linux and SQL</h3>
+                            <p class="certificate-skills-line">Linux Administration · Database Security · Command Line</p>
+                            <div class="certificate-actions">
+                                <a href="#" class="btn btn-primary btn-sm awareness-trigger" data-document="Linux and SQL certificate">View Full</a>
+                                <a href="#" class="btn btn-ghost btn-sm awareness-trigger" data-document="Linux and SQL certificate PDF">Download PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="certificate-card spotlight-card reveal">
+                        <a href="#" class="certificate-media awareness-trigger" data-document="Networks and Network Security certificate">
+                            <div class="img-fallback" aria-hidden="true"><span>NNS</span></div>
+                            <img src="NNS.jpg" alt="Networks and Network Security Certificate" class="certificate-image" referrerpolicy="no-referrer" loading="lazy">
+                        </a>
+                        <div class="certificate-body">
+                            <div class="project-meta">Google Cybersecurity Certificate · Course 03</div>
+                            <h3>Networks and Network Security</h3>
+                            <p class="certificate-skills-line">Network Protocols · Security Architecture · Firewalls</p>
+                            <div class="certificate-actions">
+                                <a href="#" class="btn btn-primary btn-sm awareness-trigger" data-document="Networks and Network Security certificate">View Full</a>
+                                <a href="#" class="btn btn-ghost btn-sm awareness-trigger" data-document="Networks and Network Security certificate PDF">Download PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="certificate-card spotlight-card reveal">
+                        <a href="#" class="certificate-media awareness-trigger" data-document="Manage Security Risk certificate">
+                            <div class="img-fallback" aria-hidden="true"><span>MSR</span></div>
+                            <img src="MSR.jpg" alt="Manage Security Risk Certificate" class="certificate-image" referrerpolicy="no-referrer" loading="lazy">
+                        </a>
+                        <div class="certificate-body">
+                            <div class="project-meta">Google Cybersecurity Certificate · Course 02</div>
+                            <h3>Manage Security Risk</h3>
+                            <p class="certificate-skills-line">Risk Management · Security Policies · Compliance</p>
+                            <div class="certificate-actions">
+                                <a href="#" class="btn btn-primary btn-sm awareness-trigger" data-document="Manage Security Risk certificate">View Full</a>
+                                <a href="#" class="btn btn-ghost btn-sm awareness-trigger" data-document="Manage Security Risk certificate PDF">Download PDF</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Incident Journal & Resume Sub-block -->
+                <div id="journal" class="journal-layout journal-subblock reveal">
+                    <article class="journal-entry surface-card">
+                        <div class="project-meta">Incident Report · May 12, 2025</div>
                         <h3>Sample Incident Report</h3>
-                        <p class="entry-date">May 12, 2025</p>
-                        <p>Description of the incident, analysis performed, tools used, and resolution.</p>
-                        <p>Lessons learned and how it improved my security understanding.</p>
-                    </div>
-                    
-                    <!-- Add more entries as needed -->
-                </div>
-                
-                <!-- Link to download your Word file -->
-                <a href="#" class="btn awareness-trigger" data-document="Incident Journal document">
-                    <i class="fas fa-download"></i> Download Full Incident Journal (Word)
-                </a>
-				<p>
-                    <a href="#" class="btn awareness-trigger" data-document="Resume PDF">
-						<i class="fa-solid fa-file-pdf"></i> View Resume (PDF)
-					</a>
-				</p>
-            </div>
-        </div>
-    </section>
+                        <p>Description of the incident, root-cause analysis performed, security tools used during triage, and final remediation steps.</p>
+                        <p>Lessons learned and how structured documentation strengthened overall security posture and response readiness.</p>
+                    </article>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section dark-section">
-        <div class="container">
-            <h2 class="section-title">Contact Me</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h3>Get In Touch</h3>
-                    <p>I help teams improve continuity, reduce risk, and enable growth through practical cybersecurity, systems integration, and automation solutions. Email me directly to discuss how I can support your business goals.</p>
-                    <ul class="contact-details">
-                        <li><i class="fas fa-envelope"></i> lindenmacarangcat@gmail.com</li>
-                        <li><i class="fas fa-phone"></i> 09394277310</li>
-						<p>Visit My LinkedIn to view more of my Certificates</p>
-                    </ul>
-                    <div class="social-links">
-                        <!-- Add your social media links if desired -->
-                        <a href="https://www.linkedin.com/in/linden-andrei/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://github.com/dashboard" target="_blank"><i class="fab fa-github"></i></a>
+                    <div class="journal-actions-panel surface-card">
+                        <h3>Documents &amp; Verification</h3>
+                        <p>Access to downloadable documents is gated through the browser-only security awareness demonstration.</p>
+                        <div class="journal-btn-stack">
+                            <a href="#" class="btn btn-primary awareness-trigger" data-document="Incident Journal document">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                <span>Download Full Incident Journal (Word)</span>
+                            </a>
+                            <a href="#" class="btn btn-ghost awareness-trigger" data-document="Resume PDF">
+                                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+                                <span>View Resume (PDF)</span>
+                            </a>
+                        </div>
                     </div>
-                    <a class="btn contact-cta" href="mailto:lindenmacarangcat@gmail.com?subject=Project%20Inquiry">Email Me</a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; <span id="year"></span> Linden Andrei Macarangcat. All rights reserved.</p>
+        <!-- Contact Section -->
+        <section id="contact" class="section section-alt">
+            <div class="container">
+                <div class="contact-panel surface-card reveal">
+                    <div class="contact-copy">
+                        <span class="section-index tabular-nums">08</span>
+                        <h2 class="section-title">Let's Strengthen, Build &amp; Automate Together</h2>
+                        <p>Looking to evaluate <strong>EPP, EDR, XDR, or Next-Gen Firewalls</strong> for your organization, deploy <strong>LINEXA</strong> or <strong>LINXASEC</strong> (cloud or on-premises), or automate customer and business workflows? Reach out directly.</p>
+                        <div class="contact-actions-row">
+                            <a class="btn btn-primary" href="mailto:lindenmacarangcat@gmail.com?subject=Project%20Inquiry">Email Me</a>
+                            <button type="button" class="btn btn-ghost" id="copy-email-btn" data-email="lindenmacarangcat@gmail.com">
+                                <span id="copy-email-label">Copy Email Address</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contact-details-col">
+                        <ul class="contact-details-list">
+                            <li>
+                                <span class="detail-label">Email</span>
+                                <a href="mailto:lindenmacarangcat@gmail.com" class="detail-value">lindenmacarangcat@gmail.com</a>
+                            </li>
+                            <li>
+                                <span class="detail-label">Phone</span>
+                                <a href="tel:09394277310" class="detail-value tabular-nums">09394277310</a>
+                            </li>
+                            <li>
+                                <span class="detail-label">Profiles</span>
+                                <div class="social-links">
+                                    <a href="https://www.linkedin.com/in/linden-andrei/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                                        <i class="fab fa-linkedin" aria-hidden="true"></i>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                    <a href="https://github.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
+                                        <span>GitHub</span>
+                                    </a>
+                                </div>
+                            </li>
+                        </ul>
+                        <p class="contact-note">Visit LinkedIn to view additional credentials and course certifications.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> Linden Andrei Macarangcat · LINEXA &amp; LINXASEC. All rights reserved.</p>
+            <a href="#hero" class="back-to-top">Back to top</a>
         </div>
     </footer>
 
-    <dialog id="awareness-dialog" class="awareness-dialog" aria-labelledby="awareness-title" aria-describedby="awareness-description">
-        <div class="awareness-dialog-content">
-            <div class="awareness-dialog-header">
-                <span class="awareness-kicker"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Security awareness simulation</span>
-                <button type="button" class="awareness-close" data-awareness-close aria-label="Close security awareness message">&times;</button>
+    <!-- Fullscreen Lightbox Modal for LINEXA & LINXASEC Captures -->
+    <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+        <div class="lightbox-shell">
+            <div class="lightbox-bar">
+                <div class="lightbox-title-wrap">
+                    <span class="modal-kicker" id="lightbox-kicker">LINEXA</span>
+                    <h2 id="lightbox-title">Multi-Org Governance, Risk &amp; FAIR Dashboard</h2>
+                </div>
+                <div class="lightbox-controls">
+                    <div class="filter-bar" role="tablist" aria-label="Switch platform capture">
+                        <button type="button" class="filter-btn is-active" data-lightbox-switch="linexa" role="tab" aria-selected="true">LINEXA</button>
+                        <button type="button" class="filter-btn" data-lightbox-switch="linxasec" role="tab" aria-selected="false">LINXASEC</button>
+                    </div>
+                    <button type="button" class="modal-close" data-lightbox-close aria-label="Close fullscreen preview">&times;</button>
+                </div>
             </div>
-            <div class="simulation-status" role="status">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span>DEVICE COMPROMISE</span>
+            <div class="lightbox-media-wrap">
+                <img
+                    id="lightbox-img"
+                    src="/assets/aistudio/Lynexa_12f44137.png"
+                    alt="Full resolution capture of LINEXA GRC Dashboard"
+                    class="lightbox-img"
+                    referrerPolicy="no-referrer"
+                >
             </div>
+        </div>
+    </dialog>
+
+    <!-- Project Output / Scope Detail Dialog -->
+    <dialog id="project-dialog" class="modal-dialog" aria-labelledby="project-dialog-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-kicker" id="project-dialog-meta">Delivered Output</span>
+                <button type="button" class="modal-close" data-project-close aria-label="Close project details">&times;</button>
+            </div>
+            <h2 id="project-dialog-title">Project Title</h2>
+            <p id="project-dialog-summary" class="modal-lead"></p>
+            <div class="modal-highlights">
+                <h3>Concrete Deliverables &amp; Impact</h3>
+                <ul id="project-dialog-points"></ul>
+            </div>
+            <div class="modal-footer">
+                <a href="#contact" class="btn btn-primary" data-project-close>Discuss Similar Work</a>
+                <button type="button" class="btn btn-ghost" data-project-close>Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Security Awareness Simulation Dialog -->
+    <dialog id="awareness-dialog" class="modal-dialog awareness-dialog" aria-labelledby="awareness-title" aria-describedby="awareness-description">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-kicker awareness-kicker">
+                    <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                    Security Awareness Simulation
+                </span>
+                <button type="button" class="modal-close" data-awareness-close aria-label="Close security awareness message">&times;</button>
+            </div>
+
+            <div class="simulation-alert-banner" role="status">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                <span>Simulated Device Compromise Check</span>
+            </div>
+
             <h2 id="awareness-title">Pause before opening unexpected files</h2>
-            <p id="awareness-description" class="awareness-lead">This is a browser-only security awareness simulation. No terminal was opened, no command ran, and no device or file was changed.</p>
+            <p id="awareness-description" class="modal-lead">This is a browser-only security awareness simulation. No terminal was opened, no command ran, and no device or file was modified.</p>
+
             <div class="simulation-terminal" aria-label="Simulated terminal output">
                 <p><span class="terminal-prompt">awareness@portfolio:~$</span> click-risk-check</p>
                 <p class="terminal-alert">[SIMULATION] Access blocked for: <strong id="awareness-document">document</strong></p>
                 <p class="terminal-muted">No system access. No credentials collected.</p>
             </div>
+
             <div class="awareness-guidance">
                 <h3>What to check first</h3>
                 <ul>
@@ -730,42 +1237,15 @@
                     <li>Use a trusted bookmark or contact the owner through a separate channel.</li>
                 </ul>
             </div>
-            <p class="awareness-note"><i class="fas fa-shield-halved" aria-hidden="true"></i> The requested document remains blocked in this demonstration.</p>
-            <button type="button" class="btn btn-primary awareness-acknowledge" data-awareness-close>I understand</button>
+
+            <p class="awareness-note">
+                <i class="fas fa-lock" aria-hidden="true"></i>
+                <span>The requested document remains blocked in this demonstration.</span>
+            </p>
+            <button type="button" class="btn btn-primary modal-ack-btn" data-awareness-close>I understand</button>
         </div>
     </dialog>
 
-    <!-- Current year and security awareness interaction -->
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        const awarenessDialog = document.getElementById('awareness-dialog');
-        const awarenessDocument = document.getElementById('awareness-document');
-
-        document.addEventListener('click', (event) => {
-            const awarenessTrigger = event.target.closest('.awareness-trigger');
-
-            if (!awarenessTrigger) {
-                return;
-            }
-
-            event.preventDefault();
-            awarenessDocument.textContent = awarenessTrigger.dataset.document || 'document';
-
-            if (typeof awarenessDialog.showModal === 'function') {
-                awarenessDialog.showModal();
-            }
-        });
-
-        document.querySelectorAll('[data-awareness-close]').forEach((closeButton) => {
-            closeButton.addEventListener('click', () => awarenessDialog.close());
-        });
-
-        awarenessDialog.addEventListener('click', (event) => {
-            if (event.target === awarenessDialog) {
-                awarenessDialog.close();
-            }
-        });
-    </script>
+    <script src="portfolio.js"></script>
 </body>
 </html>
