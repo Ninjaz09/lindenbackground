@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 
 // 1. Verify JavaScript syntax
-for (const relFile of ['server.js', 'api/contact.js', 'portfolio.js']) {
+for (const relFile of ['server.js', 'api/contact.js', 'api/cv-download.js', 'api/_cv-generator.js', 'portfolio.js']) {
   execSync(`node --check "${path.join(ROOT, relFile)}"`, { stdio: 'inherit' });
 }
 

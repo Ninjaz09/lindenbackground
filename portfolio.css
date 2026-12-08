@@ -2399,6 +2399,158 @@ a {
     background-color: var(--accent-bright);
 }
 
+.platform-modal-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.platform-modal-block {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.platform-modal-block.is-challenge {
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.platform-modal-block.is-solution {
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.platform-modal-block-title {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+.platform-modal-block.is-challenge .platform-modal-block-title {
+    color: #fca5a5;
+}
+
+.platform-modal-block.is-solution .platform-modal-block-title {
+    color: var(--accent-bright);
+}
+
+.platform-modal-block.is-challenge .platform-modal-list li::before {
+    background-color: #ef4444;
+}
+
+/* Real LINXASEC Sample Report Highlight Card */
+.report-proof-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid rgba(239, 68, 68, 0.32);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.report-proof-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.report-proof-head h3 {
+    font-size: 1rem;
+    margin-top: 2px;
+}
+
+.report-proof-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    overflow: hidden;
+}
+
+.report-stat-cell {
+    padding: 9px 12px;
+    border-right: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.report-stat-cell:last-child {
+    border-right: none;
+}
+
+.report-stat-cell strong {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    color: var(--text-primary);
+}
+
+.report-stat-cell span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.report-proof-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Dedicated 35-Page Report Showcase on Platforms Deep-Dive Page */
+.report-spotlight-card {
+    margin-top: 24px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 28px;
+    align-items: center;
+    border-color: rgba(239, 68, 68, 0.28);
+}
+
+.report-spotlight-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.report-spotlight-copy h3 {
+    font-size: 1.32rem;
+}
+
+.report-spotlight-copy p {
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+/* Report PDF Viewer Modal */
+.report-dialog {
+    width: min(1080px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+}
+
+.report-dialog-shell {
+    display: flex;
+    flex-direction: column;
+    height: min(86vh, 840px);
+}
+
+.report-iframe {
+    width: 100%;
+    flex: 1;
+    border: none;
+    background-color: #111116;
+}
+
 .platform-modal-footer {
     display: flex;
     align-items: center;
@@ -3173,6 +3325,199 @@ a {
 }
 
 /* ==========================================================================
+   Invited University Speaking & AI Security Awareness Showcase
+   ========================================================================== */
+.speaking-spotlight-card {
+    margin-top: 28px;
+    padding: 28px;
+    border-color: rgba(59, 130, 246, 0.28);
+}
+
+.speaking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+}
+
+.speaking-copy-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.speaking-copy-col h3 {
+    font-size: clamp(1.28rem, 2vw, 1.55rem);
+    line-height: 1.24;
+}
+
+.speaking-event-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent-bright);
+    letter-spacing: 0.02em;
+}
+
+.speaking-quote-banner {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-canvas);
+    border: 1px solid rgba(59, 130, 246, 0.32);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.speaking-media-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.speaking-photo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    text-align: left;
+    cursor: zoom-in;
+    transition: border-color 180ms ease, transform 200ms var(--ease-out-expo);
+}
+
+.speaking-photo-card:hover {
+    border-color: var(--accent-bright);
+    transform: translateY(-2px);
+}
+
+.speaking-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #070709;
+}
+
+.speaking-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 360ms var(--ease-out-expo);
+}
+
+.speaking-photo-card:hover .speaking-photo-frame img {
+    transform: scale(1.03);
+}
+
+.speaking-photo-cap {
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-top: 1px solid var(--border-hairline);
+}
+
+.speaking-photo-cap strong {
+    font-size: 0.84rem;
+    color: var(--text-primary);
+}
+
+.speaking-photo-cap span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Password-Protected CV Download Modal & Dual CV Header Actions
+   ========================================================================== */
+.cv-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cv-download-dialog {
+    width: min(500px, calc(100% - 32px));
+}
+
+.cv-download-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cv-password-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.cv-password-row .form-input {
+    flex: 1;
+}
+
+.cv-password-toggle {
+    min-width: 72px;
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-canvas);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.cv-password-toggle:hover {
+    border-color: var(--accent-bright);
+    color: var(--text-primary);
+}
+
+.cv-download-note {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+}
+
+.cv-request-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--accent-bright);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cv-request-link:hover {
+    color: #93c5fd;
+}
+
+.experience-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -3185,9 +3530,12 @@ a {
     .suite-preview-grid,
     .platform-gallery-grid,
     .platform-modal-body,
+    .platform-modal-columns,
+    .report-spotlight-card,
     .role-spotlight-grid,
     .advisor-layout,
     .experience-entry,
+    .speaking-grid,
     .cv-columns-2 {
         grid-template-columns: 1fr;
     }
@@ -3288,8 +3636,19 @@ a {
     .advisor-specs-grid,
     .hr-value-grid,
     .form-grid-2,
-    .platform-modal-meta-strip {
+    .platform-modal-meta-strip,
+    .report-proof-stats,
+    .speaking-media-pair {
         grid-template-columns: 1fr;
+    }
+
+    .report-stat-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .report-stat-cell:last-child {
+        border-bottom: none;
     }
 
     .platform-modal-meta-cell {

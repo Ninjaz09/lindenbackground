@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LINEXA &amp; LINXASEC Multi-Org Platforms | Linden Andrei Macarangcat</title>
-    <meta name="description" content="Explore LINEXA (Multi-Org GRC, Privacy & FAIR Risk) and LINXASEC by LINEXA (Multi-Org AI AppSec & Code Intelligence), deployable across cloud SaaS, hybrid, and on-premises environments.">
+    <meta name="description" content="Explore LINEXA (Multi-Org GRC, Privacy & FAIR Risk) and LINXASEC by LINEXA (Multi-Org SAST + DAST AppSec & Code Intelligence), deployable across cloud SaaS, hybrid, and on-premises environments.">
     <meta property="og:title" content="LINEXA &amp; LINXASEC | Multi-Org Cloud &amp; On-Premises Security Platforms">
     <meta property="og:description" content="Multi-organization governance, FAIR financial risk modeling, AI application mind mapping, and remediation prompts for cloud or on-premises deployments.">
     <meta property="og:type" content="website">
@@ -145,7 +145,7 @@
                         <div class="platform-window-bar">
                             <div class="platform-window-title">
                                 <span class="brand-accent-mark mark-crimson" aria-hidden="true"></span>
-                                <span>LINXASEC by LINEXA · Multi-Org AppSec AI</span>
+                                <span>LINXASEC by LINEXA · Multi-Org SAST + DAST</span>
                             </div>
                             <button type="button" class="window-expand-btn" data-lightbox-open="linxasec" aria-label="Expand LINXASEC mind map screenshot">
                                 <span>Expand</span>
@@ -167,9 +167,9 @@
                         <div class="platform-card-footer">
                             <div>
                                 <h3>LINXASEC by LINEXA</h3>
-                                <p>See the code. Understand the risk. Secure every application.</p>
+                                <p>Built-in SAST + active DAST testing in one visual security engine.</p>
                             </div>
-                            <button type="button" class="suite-focus-btn" data-platform-select="linxasec">Explore 7 Capabilities</button>
+                            <button type="button" class="suite-focus-btn" data-platform-select="linxasec">Explore 8 Capabilities</button>
                         </div>
                     </article>
                 </div>
@@ -184,7 +184,7 @@
 
                         <div class="filter-bar" role="tablist" aria-label="Switch platform deep dive">
                             <button type="button" class="filter-btn is-active" data-platform-select="linexa" role="tab" aria-selected="true">LINEXA (GRC &amp; FAIR)</button>
-                            <button type="button" class="filter-btn" data-platform-select="linxasec" role="tab" aria-selected="false">LINXASEC (AppSec AI)</button>
+                            <button type="button" class="filter-btn" data-platform-select="linxasec" role="tab" aria-selected="false">LINXASEC (SAST + DAST)</button>
                         </div>
                     </div>
 
@@ -232,6 +232,46 @@
                         <div class="frameworks-grid" id="frameworks-grid"></div>
                     </div>
                 </div>
+
+                <!-- Real 35-Page Assessment Output Showcase -->
+                <article class="report-spotlight-card surface-card spotlight-card reveal">
+                    <div class="report-spotlight-copy">
+                        <span class="card-index tabular-nums">Live Threat Hunt · Verified 35-Page Output</span>
+                        <h3>Real Vulnerability Scan on a Suspicious Web Application</h3>
+                        <p>Pairing built-in SAST with active DAST probing, LINXASEC scans both source code and live endpoints to expose real threats—detecting hardcoded secrets (CWE-798), SQL injection (CWE-89), unverified JWT parsing (CWE-347), SSRF (CWE-918), and missing object-level authorization across 15 API routes, paired with a 5-phase remediation roadmap.</p>
+                        <div class="report-proof-actions">
+                            <button type="button" class="btn btn-primary" data-open-report-viewer>Inspect 35-Page Report</button>
+                            <a href="/assets/aistudio/linxasec-assessment-report-linden-andrei-macarangcat-securi-nmt8s__1__1b736f4b.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Open PDF in New Tab</a>
+                        </div>
+                    </div>
+
+                    <div class="report-proof-card" style="margin: 0;">
+                        <div class="report-proof-head">
+                            <div>
+                                <span class="card-index tabular-nums">Target: GRC-ISO27001-2022-DPA-Readiness</span>
+                                <h3>LINXASEC Assessment Telemetry</h3>
+                            </div>
+                        </div>
+                        <div class="report-proof-stats" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                            <div class="report-stat-cell">
+                                <strong>75 Files Scanned</strong>
+                                <span>61,725 Lines Analyzed</span>
+                            </div>
+                            <div class="report-stat-cell">
+                                <strong>17 Confirmed Risks</strong>
+                                <span>+ 7 Probable Findings</span>
+                            </div>
+                            <div class="report-stat-cell">
+                                <strong>CWE-798 · 89 · 347</strong>
+                                <span>Secrets, SQLi &amp; JWT</span>
+                            </div>
+                            <div class="report-stat-cell">
+                                <strong>20 Controls Audited</strong>
+                                <span>15 IDOR/BOLA Routes</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -348,6 +388,27 @@
                     referrerPolicy="no-referrer"
                 >
             </div>
+        </div>
+    </dialog>
+
+    <!-- Interactive PDF Viewer Dialog for Real LINXASEC Assessment Report -->
+    <dialog id="report-viewer-dialog" class="modal-dialog report-dialog" aria-labelledby="report-dialog-title">
+        <div class="report-dialog-shell">
+            <div class="platform-modal-topbar">
+                <div class="platform-modal-heading">
+                    <span class="modal-kicker">LINXASEC Real Assessment Output · Active Vulnerability Detection</span>
+                    <h2 id="report-dialog-title">Application Security &amp; Architecture Report (35 Pages)</h2>
+                </div>
+                <div class="platform-modal-controls">
+                    <a href="/assets/aistudio/linxasec-assessment-report-linden-andrei-macarangcat-securi-nmt8s__1__1b736f4b.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open Full PDF</a>
+                    <button type="button" class="modal-close" data-close-dialog="report-viewer-dialog" aria-label="Close report preview">&times;</button>
+                </div>
+            </div>
+            <iframe
+                class="report-iframe"
+                src="/assets/aistudio/linxasec-assessment-report-linden-andrei-macarangcat-securi-nmt8s__1__1b736f4b.pdf"
+                title="LINXASEC 35-Page Application Security and Architecture Assessment Report"
+            ></iframe>
         </div>
     </dialog>
 

@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { handleContactRequest } from './api/contact.js';
+import { handleCvDownloadRequest } from './api/cv-download.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,7 +39,9 @@ app.use((req, res, next) => {
     '/vercel.json',
     '/.env',
     '/.env.example',
-    '/api/contact.js'
+    '/api/contact.js',
+    '/api/cv-download.js',
+    '/api/_cv-generator.js'
   ];
   if (blocked.includes(req.path)) {
     return res.status(404).send('Not found');
@@ -47,6 +50,7 @@ app.use((req, res, next) => {
 });
 
 app.post('/api/contact', handleContactRequest);
+app.post('/api/cv-download', handleCvDownloadRequest);
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));

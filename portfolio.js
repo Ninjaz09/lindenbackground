@@ -363,14 +363,14 @@
         },
         linxasec: {
             kicker: 'Platform Deep-Dive · LINXASEC by LINEXA',
-            title: 'Multi-Org AI Application Security & Code Intelligence',
+            title: 'Multi-Org SAST + DAST Application Security & Code Intelligence',
             problemTitle: 'Working applications can still be architecturally insecure',
             problemBody:
-                'With AI-assisted development, teams build and deploy faster than ever—yet an app may function normally while failing to revoke deleted accounts, exposing APIs without authorization checks, or lacking critical security controls. Detecting these gaps requires inspecting full-system behavior, not just isolated lines.',
-            objectiveTitle: 'See the code. Understand the risk. Secure every application.',
+                'With AI-assisted development, teams build and deploy faster than ever—yet an app may pass basic functional tests while failing to revoke deleted accounts, exposing APIs without authorization checks, or failing live runtime probes. Detecting these gaps requires pairing deep static source analysis (SAST) with active runtime testing (DAST).',
+            objectiveTitle: 'Static depth meets live runtime validation.',
             objectiveBody:
-                'Engineered for multi-organization teams and available for cloud or on-premises deployment, LINXASEC turns repository scans into interactive security mind maps, missing-control diagnostics, executive reports, and copy-ready AI remediation prompts.',
-            frameworksCaption: 'Security standards and weakness taxonomies applied dynamically to LINXASEC findings.',
+                'Engineered for multi-organization teams and available for cloud or on-premises deployment, LINXASEC combines built-in SAST repository scanning and active DAST runtime testing into interactive security mind maps, missing-control diagnostics, executive reports, and copy-ready AI remediation prompts.',
+            frameworksCaption: 'Security standards and weakness taxonomies applied dynamically to LINXASEC SAST & DAST findings.',
             frameworks: [
                 'OWASP Top 10',
                 'OWASP API Security Top 10',
@@ -384,23 +384,38 @@
                 {
                     id: 'scanning',
                     num: '01',
-                    label: 'Multi-Org Source Code Scanning',
-                    meta: 'Capability 01 · Repository & Dependency Analysis',
-                    title: 'Multi-Org Source Code Security Scanning',
-                    desc: 'Connect repositories across multiple organizations—via cloud GitHub integration or on-premises deployments—to analyze source code, dependencies, configurations, and application components for injection flaws, exposed secrets, and authentication weaknesses.',
-                    heading: 'Key Inspection Areas & Outputs',
+                    label: 'Built-In SAST Code Scanning',
+                    meta: 'Capability 01 · Static Application Security Testing (SAST)',
+                    title: 'Built-In SAST & Multi-Org Repository Scanning',
+                    desc: 'Connect repositories across multiple organizations—via cloud GitHub integration or on-premises deployments—to run deep AST taint analysis and inspect source code, dependencies, configurations, and secrets for injection flaws and auth weaknesses.',
+                    heading: 'SAST Inspection Areas & Outputs',
                     points: [
                         'Multi-organization repository and project isolation',
                         'Cloud SaaS or on-premises deployment for sensitive private codebases',
-                        'Injection flaw, exposed credential, and misconfiguration detection',
+                        'AST taint tracking for SQLi, SSRF, exposed secrets & misconfigurations',
                         'Authentication weaknesses and vulnerable dependency flags'
                     ]
                 },
                 {
-                    id: 'architecture',
+                    id: 'dast',
                     num: '02',
+                    label: 'Active DAST Runtime Testing',
+                    meta: 'Capability 02 · Dynamic Application Security Testing (DAST)',
+                    title: 'Live DAST Runtime Probing & Endpoint Verification',
+                    desc: 'Actively test running web applications and live APIs like an attacker would—verifying whether unverified JWTs, broken object-level authorization (IDOR/BOLA), injection payloads, CSRF gaps, and missing security headers are actually exploitable at runtime.',
+                    heading: 'DAST Runtime Validation',
+                    points: [
+                        'Live HTTP/API fuzzing & payload probing against running targets',
+                        'Runtime verification of IDOR / BOLA & broken access boundaries',
+                        'JWT tampering, session fixation & auth bypass validation',
+                        'Confirms whether SAST code issues are exposed in production paths'
+                    ]
+                },
+                {
+                    id: 'architecture',
+                    num: '03',
                     label: 'Architecture & Flow Analysis',
-                    meta: 'Capability 02 · End-to-End Flow Tracing',
+                    meta: 'Capability 03 · End-to-End Flow Tracing',
                     title: 'Security Architecture & Application Flow Analysis',
                     desc: 'Analyze how application components interact and how data moves across full-stack systems. Trace critical workflows such as user registration, login, authentication, authorization, session management, API requests, and account deletion.',
                     heading: 'Traced Critical Workflows',
@@ -413,9 +428,9 @@
                 },
                 {
                     id: 'controls',
-                    num: '03',
+                    num: '04',
                     label: 'Missing Security Control Detection',
-                    meta: 'Capability 03 · Architectural Gap Detection',
+                    meta: 'Capability 04 · Architectural Gap Detection',
                     title: 'Missing Security Control Detection',
                     desc: 'Not every security weakness comes from vulnerable code—many stem from protections that were never implemented or were misconfigured. LINXASEC explains why missing controls matter, the risks of their absence, and what needs to be implemented.',
                     heading: 'Detected Control Gaps',
@@ -430,9 +445,9 @@
                 },
                 {
                     id: 'mindmap',
-                    num: '04',
+                    num: '05',
                     label: 'Interactive Security Mind Map',
-                    meta: 'Capability 04 · Interactive Graph Intelligence',
+                    meta: 'Capability 05 · Interactive Graph Intelligence',
                     title: 'Interactive Application Security Mind Map',
                     desc: 'Visualize the application’s architecture through an interactive mind map connecting files, components, functions, APIs, databases, and security controls. Explore relationships, trace flows, and jump directly from findings to source code locations.',
                     heading: 'Mind Map Navigation',
@@ -445,9 +460,9 @@
                 },
                 {
                     id: 'remediation',
-                    num: '05',
+                    num: '06',
                     label: 'AI Risk Analysis & Remediation',
-                    meta: 'Capability 05 · Prioritized Risk Intelligence',
+                    meta: 'Capability 06 · Prioritized Risk Intelligence',
                     title: 'AI-Powered Risk Analysis & Remediation',
                     desc: 'Use AI-assisted analysis to understand technical findings, evaluate real-world impact, prioritize risks, and generate actionable remediation instructions containing affected files, implementation requirements, suggested code changes, and validation test cases.',
                     heading: 'Remediation Package Contents',
@@ -460,24 +475,24 @@
                 },
                 {
                     id: 'reports',
-                    num: '06',
+                    num: '07',
                     label: 'Executive-Ready Security Reports',
-                    meta: 'Capability 06 · Stakeholder Deliverables',
+                    meta: 'Capability 07 · Stakeholder Deliverables',
                     title: 'Executive-Ready Security Reports',
-                    desc: 'Transform technical scan results into professionally written security assessment reports that management, developers, and stakeholders can immediately understand and act upon.',
+                    desc: 'Transform technical SAST and DAST scan results into professionally written security assessment reports that management, developers, and stakeholders can immediately understand and act upon.',
                     heading: 'Included Report Sections',
                     points: [
                         'Executive Summary & Application Architecture Overview',
-                        'Security Assessment Findings & Gap Analysis',
+                        'SAST + DAST Security Findings & Gap Analysis',
                         'Risk Prioritization Matrix & Recommended Remediation Roadmap',
                         'Technical Evidence, CWE/OWASP Mappings & Validation Results'
                     ]
                 },
                 {
                     id: 'prompts',
-                    num: '07',
+                    num: '08',
                     label: 'AI-Ready Remediation Prompts',
-                    meta: 'Capability 07 · Developer AI Bridge',
+                    meta: 'Capability 08 · Developer AI Bridge',
                     title: 'AI-Ready Remediation Prompts',
                     desc: 'Turn security findings into structured, ready-to-use prompts that developers can copy directly into Google AI Studio and other AI coding assistants—bridging the gap between identifying vulnerabilities and implementing secure fixes.',
                     heading: 'Prompt Structure',
@@ -724,13 +739,29 @@ Required Changes:
             kicker: 'LINEXA',
             title: 'Multi-Org Governance, Risk, Privacy & FAIR Financial Risk Dashboard',
             src: '/assets/aistudio/Lynexa_12f44137.png',
-            alt: 'Full resolution capture of LINEXA multi-org GRC Dashboard'
+            alt: 'Full resolution capture of LINEXA multi-org GRC Dashboard',
+            showPlatformTabs: true
         },
         linxasec: {
             kicker: 'LINXASEC by LINEXA',
             title: 'Multi-Org Application Mind Map & Code Security Context',
             src: '/assets/aistudio/image_83ce137d.png',
-            alt: 'Full resolution capture of LINXASEC Application Mind Map interface'
+            alt: 'Full resolution capture of LINXASEC Application Mind Map interface',
+            showPlatformTabs: true
+        },
+        'uc-seminar': {
+            kicker: 'Invited University Resource Speaker',
+            title: 'University of Cebu College of Engineering — Security Awareness Amid Rising AI Risks',
+            src: '/assets/aistudio/viber_image_2026-11-25_18-46-57-856_424985c1.jpg',
+            alt: 'Engr. Linden Andrei Macarangcat conducting an AI Risk Security Awareness session at University of Cebu',
+            showPlatformTabs: false
+        },
+        'uc-certificate': {
+            kicker: 'University Recognition · Nov 14, 2026',
+            title: 'Certificate of Appreciation — Engr. Linden Andrei Macarangcat (Resource Speaker)',
+            src: '/assets/aistudio/viber_image_2026-11-25_18-46-57-954_1c5ce65c.jpg',
+            alt: 'Certificate of Appreciation from University of Cebu Lapu-Lapu and Mandaue College of Engineering',
+            showPlatformTabs: false
         }
     };
 
@@ -738,6 +769,7 @@ Required Changes:
     const lightboxKicker = document.getElementById('lightbox-kicker');
     const lightboxTitle = document.getElementById('lightbox-title');
     const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTabBar = imageLightbox ? imageLightbox.querySelector('.filter-bar') : null;
     const openSuiteLightboxBtn = document.getElementById('open-suite-lightbox');
     let currentLightboxKey = 'linexa';
 
@@ -750,6 +782,9 @@ Required Changes:
         if (lightboxImg) {
             lightboxImg.src = media.src;
             lightboxImg.alt = media.alt;
+        }
+        if (lightboxTabBar) {
+            lightboxTabBar.hidden = !media.showPlatformTabs;
         }
         document.querySelectorAll('[data-lightbox-switch]').forEach((btn) => {
             const active = btn.dataset.lightboxSwitch === safeKey;
@@ -898,10 +933,10 @@ Required Changes:
             meta: 'Scenario 04 · Full-Stack Code & Architecture Security',
             title: 'Verify Security Controls Before Shipping Fast Software',
             desc: 'Tailored for engineering and SaaS teams shipping rapidly with AI coding tools who need architectural verification beyond basic syntax linting.',
-            software: 'LINXASEC Mind Map scanning, missing control detection (authz, session revocation), and WAF/API protection.',
+            software: 'LINXASEC built-in SAST + active DAST probing, Mind Map scanning, missing control detection, and WAF/API protection.',
             hardware: 'On-premises or private VPC deployment isolating proprietary repositories and internal build runners.',
             governance: 'OWASP Top 10, API Top 10, ASVS, MITRE ATT&CK & NIST SSDF alignment.',
-            output: 'Interactive security mind map, executive assessment report, and copy-ready AI remediation prompts.'
+            output: 'SAST + DAST security mind map, 35-page assessment report, and copy-ready AI remediation prompts.'
         },
         {
             id: 'turnkey',
@@ -1015,15 +1050,15 @@ Required Changes:
             ]
         },
         linxasec: {
-            meta: 'Multi-Org Platform · Cloud & On-Prem · AI AppSec',
+            meta: 'Multi-Org Platform · Cloud & On-Prem · SAST + DAST AppSec',
             title: 'LINXASEC by LINEXA',
             summary:
-                'Multi-organization AI application security and code intelligence platform that inspects full-stack architecture, uncovers missing security controls, and produces developer-ready remediation artifacts across cloud or on-prem environments.',
+                'Multi-organization application security platform combining built-in SAST source analysis with live DAST runtime testing to uncover exploitable vulnerabilities, trace full-stack architecture, and deliver remediation artifacts across cloud or on-prem environments.',
             points: [
-                'Output: Interactive Application Security Mind Maps tracing repos, routes, auth boundaries, and CWE findings.',
-                'Output: Missing security control diagnostics mapped to OWASP Top 10, API Top 10, ASVS, MITRE ATT&CK, and NIST SSDF.',
-                'Output: Executive-ready assessment reports and copy-ready AI remediation prompts for Google AI Studio.',
-                'Deployment: Multi-org repository isolation available for cloud or on-premises security teams.'
+                'Output: Combined SAST taint analysis + live DAST runtime probing mapped to OWASP Top 10, API Top 10, ASVS, CWE & MITRE ATT&CK.',
+                'Output: Interactive Application Security Mind Maps tracing repos, live API routes, auth boundaries, and control gaps.',
+                'Output: 35-page executive assessment reports and copy-ready AI remediation prompts for fast developer fixes.',
+                'Deployment: Multi-org isolation available for cloud SaaS or on-premises security teams.'
             ]
         },
         klinikahub: {
@@ -1197,6 +1232,9 @@ Required Changes:
                 lightboxImg.src = target.src;
                 lightboxImg.alt = target.title;
             }
+            if (lightboxTabBar) {
+                lightboxTabBar.hidden = true;
+            }
             document.querySelectorAll('[data-lightbox-switch]').forEach((btn) => {
                 btn.classList.remove('is-active');
                 btn.setAttribute('aria-selected', 'false');
@@ -1228,15 +1266,16 @@ Required Changes:
     const cvCopyBtn = document.getElementById('cv-copy-btn');
 
     const ATS_SUMMARY_TEXT = [
-        'Linden Andrei Macarangcat — Executive Candidate Summary',
+        'Engr. Linden Andrei Macarangcat — Executive Candidate Summary',
         'Current Role: Head of Cybersecurity Department (Systems Integrator Company)',
         'Education: B.S. in Computer Engineering | Certifications: Google Cybersecurity Certificate (6+ modules), Google IT Support',
+        'Speaking: Invited Resource Speaker, University of Cebu College of Engineering ("AI in Action" & Rising AI Security Risks, Nov 2026)',
         'Location & Availability: Philippines (Open to Remote, Hybrid, and Onsite)',
         'Contact: lindenmacarangcat@gmail.com | 09394277310 | linkedin.com/in/linden-andrei/',
         '',
         'Core Strengths:',
         '- Client-Facing Security Advisory (Software & Hardware): EPP, EDR, XDR (CrowdStrike, Bitdefender, SEQRITE, eScan), Next-Gen Firewalls (NGFW), IPS/IDS, VLAN network segmentation.',
-        '- Platform Builder (Multi-Org, Cloud & On-Prem): Creator of LINEXA (ISO 27001:2022, NIST CSF 2.0, RA 10173, GDPR, HIPAA, FAIR EAL) and LINXASEC (AI AppSec, interactive mind maps, AI remediation prompts).',
+        '- Platform Builder (Multi-Org, Cloud & On-Prem): Creator of LINEXA (ISO 27001:2022, NIST CSF 2.0, RA 10173, GDPR, HIPAA, FAIR EAL) and LINXASEC (SAST + DAST AppSec, interactive mind maps, live runtime probing, AI remediation prompts).',
         '- Systems Integration & Automation: KlinikaHub healthcare SaaS security & UAT; Odoo ERP & Telavi telephony (SIP/WebSocket/API) analysis; BotSailor AI Agent & Messenger chatflows; Bank mobile & core banking user training.'
     ].join('\n');
 
@@ -1442,214 +1481,232 @@ Required Changes:
     }
 
     // ======================================================================
-    // 15. Organized Platform Detail Modal (Hover Gallery -> Modal)
+    // 15. Separate Platform Modals (LINEXA & LINXASEC) + Real Report Viewer
     // ======================================================================
-    const platformDialog = document.getElementById('platform-detail-dialog');
-    const platformModalTitle = document.getElementById('platform-modal-title');
-    const platformModalKicker = document.getElementById('platform-modal-kicker');
-    const platformModalImg = document.getElementById('platform-modal-img');
-    const platformModalSummary = document.getElementById('platform-modal-summary');
-    const platformModalPanelTitle = document.getElementById('platform-modal-panel-title');
-    const platformModalList = document.getElementById('platform-modal-list');
-    const platformModalZoomBtn = document.getElementById('platform-modal-zoom-btn');
-    const platformModalDeepdiveLink = document.getElementById('platform-modal-deepdive-link');
-    const platformModalInquireBtn = document.getElementById('platform-modal-inquire-btn');
     const contactTopicSelect = document.getElementById('contact-topic');
+    const reportViewerDialog = document.getElementById('report-viewer-dialog');
+    const managedDialogs = ['modal-linexa', 'modal-linxasec', 'report-viewer-dialog']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
 
-    const PLATFORM_MODAL_DATA = {
-        linexa: {
-            kicker: 'Built by Linden Andrei Macarangcat · Multi-Org GRC & FAIR Risk',
-            title: 'LINEXA',
-            img: '/assets/aistudio/Lynexa_12f44137.png',
-            alt: 'LINEXA multi-organization GRC Dashboard showing ISO 27001:2022 to NIST CSF 2.0 to FAIR mapping and financial risk projection',
-            summary: 'Multi-organization governance, risk, compliance, and data privacy platform uniting regulatory frameworks, financial risk quantification (FAIR EAL), policy evidence, and security awareness in one environment.',
-            deepdiveHref: '/platforms?suite=linexa#suite-deepdive',
-            topicValue: 'LINEXA Platform (GRC & FAIR)',
-            tabs: {
-                capabilities: {
-                    label: 'What LINEXA Does',
-                    items: [
-                        ['Compliance & Framework Management', 'Assess controls, detect gaps, and track readiness across ISO/IEC 27001:2022 & NIST CSF 2.0.'],
-                        ['Data Privacy Management', 'Manage Philippine DPA (RA 10173), GDPR, and HIPAA compliance requirements across entities.'],
-                        ['Financial Risk Analysis (FAIR)', 'Translate technical risks into Expected Annual Loss (EAL) and 3-year exposure projections.'],
-                        ['Policy, Evidence & Remediation', 'Centralize security policies, audit records, corrective action plans, and threat education.']
-                    ]
-                },
-                architecture: {
-                    label: 'Frameworks & Architecture',
-                    items: [
-                        ['Supported Standards', 'ISO/IEC 27001:2022, NIST CSF 2.0, Philippine DPA (RA 10173), GDPR, HIPAA, and FAIR.'],
-                        ['Multi-Framework Mapping', 'Interactive linkage tracing ISO clauses -> NIST functions -> FAIR risk stages visually.'],
-                        ['Multi-Organization Scoping', 'Switch cleanly across client companies, subsidiaries, and in-house SaaS products.'],
-                        ['Role & Access Controls', 'Granular platform user management, account activation, and scoped audit visibility.']
-                    ]
-                },
-                value: {
-                    label: 'Deployment & Business Value',
-                    items: [
-                        ['Cloud, Hybrid or On-Premises', 'Deploy as hosted SaaS, inside a private VPC, or fully on-premises for strict data residency.'],
-                        ['Boardroom-Ready Reporting', 'Speaks leadership language by connecting security gaps directly to financial exposure.'],
-                        ['Replaces Scattered Spreadsheets', 'Eliminates fragmented trackers by unifying risk, compliance, documents, and awareness.'],
-                        ['Built for Advisory & Internal Teams', 'Ideal for Systems Integrators, virtual CISOs, DPOs, and multi-entity compliance teams.']
-                    ]
-                }
+    document.querySelectorAll('[data-open-dialog]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const targetId = trigger.dataset.openDialog;
+            const targetDialog = targetId ? document.getElementById(targetId) : null;
+            if (targetDialog && typeof targetDialog.showModal === 'function') {
+                targetDialog.showModal();
             }
-        },
-        linxasec: {
-            kicker: 'Built by Linden Andrei Macarangcat · AI Application Security & Code Intelligence',
-            title: 'LINXASEC by LINEXA',
-            img: '/assets/aistudio/image_83ce137d.png',
-            alt: 'LINXASEC by LINEXA Application Security Mind Map showing repository graph, API routes, CWE-287 finding, and AI remediation trigger',
-            summary: 'AI-powered application security platform that analyzes full-stack repositories, maps component architecture interactively, detects missing security controls, and generates copy-ready AI remediation prompts.',
-            deepdiveHref: '/platforms?suite=linxasec#suite-deepdive',
-            topicValue: 'LINXASEC Platform (AI AppSec)',
-            tabs: {
-                capabilities: {
-                    label: 'What LINXASEC Does',
-                    items: [
-                        ['Full-Repo Code & Dependency Scan', 'Inspects GitHub repositories, configs, packages, and exposed secrets across the full stack.'],
-                        ['Interactive Application Mind Map', 'Visualizes files, routes, APIs, databases, and security controls in a live architecture graph.'],
-                        ['Missing Security Control Detection', 'Flags missing backend authz checks, weak session/token revocation, and unvalidated inputs.'],
-                        ['AI-Ready Remediation Prompts', 'Turns every finding into a context-aware prompt developers can paste directly into AI coding tools.']
-                    ]
-                },
-                architecture: {
-                    label: 'Security Flow & Intelligence',
-                    items: [
-                        ['End-to-End Flow Tracing', 'Traces registration, login, session lifecycle, API endpoints, and account deletion workflows.'],
-                        ['Standards Mapping', 'Maps findings cleanly to OWASP Top 10, CWE identifiers, and MITRE ATT&CK techniques.'],
-                        ['Multi-Organization Repository Scope', 'Separates scans, projects, and executive reports across multiple organizations.'],
-                        ['Executive & Technical Reports', 'Delivers clear risk posture summaries alongside exact file and line-level code context.']
-                    ]
-                },
-                value: {
-                    label: 'Deployment & Business Value',
-                    items: [
-                        ['Cloud, VPC or Air-Gapped On-Prem', 'Run locally or inside internal infrastructure so proprietary source code never leaves your boundary.'],
-                        ['Built for AI-Accelerated Coding', 'Catches structural gaps in AI-generated web apps that work functionally yet miss backend controls.'],
-                        ['Faster Remediation Cycles', 'Bridges security reviews and developer fixes without manual back-and-forth bottlenecks.'],
-                        ['Pairs Natively with LINEXA', 'Feeds technical application security posture directly into organizational governance and risk tracking.']
-                    ]
-                }
+        });
+    });
+
+    document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.dataset.closeDialog;
+            const targetDialog = targetId ? document.getElementById(targetId) : btn.closest('dialog');
+            if (targetDialog && targetDialog.open) {
+                targetDialog.close();
             }
+        });
+    });
+
+    managedDialogs.forEach((dialogEl) => {
+        dialogEl.addEventListener('click', (event) => {
+            if (event.target === dialogEl && dialogEl.open) {
+                dialogEl.close();
+            }
+        });
+    });
+
+    document.querySelectorAll('[data-zoom-platform]').forEach((zoomBtn) => {
+        zoomBtn.addEventListener('click', () => {
+            const key = zoomBtn.dataset.zoomPlatform === 'linxasec' ? 'linxasec' : 'linexa';
+            const parentDialog = zoomBtn.closest('dialog');
+            if (parentDialog && parentDialog.open) {
+                parentDialog.close();
+            }
+            openLightboxFor(key);
+        });
+    });
+
+    document.querySelectorAll('[data-inquire-platform]').forEach((inquireBtn) => {
+        inquireBtn.addEventListener('click', () => {
+            const topicValue = inquireBtn.dataset.inquirePlatform;
+            const parentDialog = inquireBtn.closest('dialog');
+            if (parentDialog && parentDialog.open) {
+                parentDialog.close();
+            }
+            if (contactTopicSelect && topicValue) {
+                contactTopicSelect.value = topicValue;
+            }
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            window.setTimeout(() => {
+                const nameInput = document.getElementById('contact-name');
+                if (nameInput) nameInput.focus();
+            }, 420);
+        });
+    });
+
+    if (reportViewerDialog) {
+        document.querySelectorAll('[data-open-report-viewer]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const parentDialog = trigger.closest('dialog');
+                if (parentDialog && parentDialog.open) {
+                    parentDialog.close();
+                }
+                if (typeof reportViewerDialog.showModal === 'function') {
+                    reportViewerDialog.showModal();
+                }
+            });
+        });
+    }
+
+    // ======================================================================
+    // 16. Password-Protected Executive CV PDF Download Gate
+    // ======================================================================
+    const cvDownloadDialog = document.getElementById('cv-download-dialog');
+    const cvDownloadForm = document.getElementById('cv-download-form');
+    const cvPasswordInput = document.getElementById('cv-password-input');
+    const cvPasswordToggle = document.getElementById('cv-password-toggle');
+    const cvDownloadSubmit = document.getElementById('cv-download-submit');
+    const cvDownloadSubmitLabel = document.getElementById('cv-download-submit-label');
+    const cvDownloadStatus = document.getElementById('cv-download-status');
+    const cvRequestAccessBtn = document.getElementById('cv-request-access-btn');
+
+    const setCvDownloadStatus = (variant, message) => {
+        if (!cvDownloadStatus) return;
+        cvDownloadStatus.hidden = !message;
+        cvDownloadStatus.className = `form-status${variant ? ` ${variant}` : ''}`;
+        cvDownloadStatus.textContent = message || '';
+    };
+
+    const openCvDownloadDialog = () => {
+        if (!cvDownloadDialog) return;
+        setCvDownloadStatus('', '');
+        if (cvPasswordInput) {
+            cvPasswordInput.value = '';
+            cvPasswordInput.type = 'password';
+        }
+        if (cvPasswordToggle) {
+            cvPasswordToggle.textContent = 'Show';
+            cvPasswordToggle.setAttribute('aria-label', 'Show password');
+        }
+        if (typeof cvDownloadDialog.showModal === 'function') {
+            cvDownloadDialog.showModal();
+            window.setTimeout(() => cvPasswordInput && cvPasswordInput.focus(), 80);
         }
     };
 
-    if (platformDialog) {
-        let activePlatformKey = 'linexa';
-        let activePlatformTab = 'capabilities';
-
-        const renderPlatformModal = () => {
-            const data = PLATFORM_MODAL_DATA[activePlatformKey] || PLATFORM_MODAL_DATA.linexa;
-            const tabData = data.tabs[activePlatformTab] || data.tabs.capabilities;
-
-            if (platformModalKicker) platformModalKicker.textContent = data.kicker;
-            if (platformModalTitle) platformModalTitle.textContent = data.title;
-            if (platformModalImg) {
-                platformModalImg.src = data.img;
-                platformModalImg.alt = data.alt;
+    document.querySelectorAll('[data-open-cv-download]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const parentDialog = trigger.closest('dialog');
+            if (parentDialog && parentDialog.open) {
+                parentDialog.close();
             }
-            if (platformModalSummary) platformModalSummary.textContent = data.summary;
-            if (platformModalPanelTitle) platformModalPanelTitle.textContent = tabData.label;
-            if (platformModalDeepdiveLink) platformModalDeepdiveLink.href = data.deepdiveHref;
+            openCvDownloadDialog();
+        });
+    });
 
-            if (platformModalList) {
-                platformModalList.textContent = '';
-                tabData.items.forEach(([lead, desc]) => {
-                    const li = document.createElement('li');
-                    const strong = document.createElement('strong');
-                    strong.textContent = `${lead}: `;
-                    li.appendChild(strong);
-                    li.appendChild(document.createTextNode(desc));
-                    platformModalList.appendChild(li);
-                });
+    if (cvDownloadDialog) {
+        cvDownloadDialog.addEventListener('click', (event) => {
+            if (event.target === cvDownloadDialog && cvDownloadDialog.open) {
+                cvDownloadDialog.close();
+            }
+        });
+    }
+
+    if (cvPasswordToggle && cvPasswordInput) {
+        cvPasswordToggle.addEventListener('click', () => {
+            const revealing = cvPasswordInput.type === 'password';
+            cvPasswordInput.type = revealing ? 'text' : 'password';
+            cvPasswordToggle.textContent = revealing ? 'Hide' : 'Show';
+            cvPasswordToggle.setAttribute('aria-label', revealing ? 'Hide password' : 'Show password');
+        });
+    }
+
+    if (cvRequestAccessBtn && cvDownloadDialog) {
+        cvRequestAccessBtn.addEventListener('click', () => {
+            cvDownloadDialog.close();
+            if (contactTopicSelect) {
+                contactTopicSelect.value = 'Hiring / Recruitment / Leadership';
+            }
+            const msgBox = document.getElementById('contact-message');
+            if (msgBox && !msgBox.value.trim()) {
+                msgBox.value = 'Hello Engr. Linden, could I request the password to download your PDF Curriculum Vitae?';
+            }
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            window.setTimeout(() => {
+                const nameInput = document.getElementById('contact-name');
+                if (nameInput) nameInput.focus();
+            }, 420);
+        });
+    }
+
+    if (cvDownloadForm) {
+        cvDownloadForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const enteredPassword = cvPasswordInput ? cvPasswordInput.value.trim() : '';
+
+            if (!enteredPassword) {
+                setCvDownloadStatus('is-error', 'Please enter the CV access password.');
+                if (cvPasswordInput) cvPasswordInput.focus();
+                return;
             }
 
-            platformDialog.querySelectorAll('[data-platform-modal-switch]').forEach((btn) => {
-                const isMatch = btn.dataset.platformModalSwitch === activePlatformKey;
-                btn.classList.toggle('is-active', isMatch);
-                btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-            });
+            if (cvDownloadSubmit) cvDownloadSubmit.disabled = true;
+            if (cvDownloadSubmitLabel) cvDownloadSubmitLabel.textContent = 'Verifying Password...';
+            setCvDownloadStatus('is-sending', 'Verifying access password...');
 
-            platformDialog.querySelectorAll('[data-platform-tab]').forEach((btn) => {
-                const isMatch = btn.dataset.platformTab === activePlatformTab;
-                btn.classList.toggle('is-active', isMatch);
-                btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-            });
-        };
-
-        document.querySelectorAll('[data-platform-modal]').forEach((cardBtn) => {
-            cardBtn.addEventListener('click', () => {
-                const key = cardBtn.dataset.platformModal;
-                activePlatformKey = key === 'linxasec' ? 'linxasec' : 'linexa';
-                activePlatformTab = 'capabilities';
-                renderPlatformModal();
-                if (typeof platformDialog.showModal === 'function') {
-                    platformDialog.showModal();
-                }
-            });
-        });
-
-        platformDialog.querySelectorAll('[data-platform-modal-switch]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                activePlatformKey = btn.dataset.platformModalSwitch === 'linxasec' ? 'linxasec' : 'linexa';
-                renderPlatformModal();
-            });
-        });
-
-        platformDialog.querySelectorAll('[data-platform-tab]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                activePlatformTab = btn.dataset.platformTab || 'capabilities';
-                renderPlatformModal();
-            });
-        });
-
-        if (platformModalZoomBtn && imageLightbox) {
-            platformModalZoomBtn.addEventListener('click', () => {
-                const data = PLATFORM_MODAL_DATA[activePlatformKey] || PLATFORM_MODAL_DATA.linexa;
-                if (lightboxKicker) lightboxKicker.textContent = data.title;
-                if (lightboxTitle) lightboxTitle.textContent = data.kicker;
-                if (lightboxImg) {
-                    lightboxImg.src = data.img;
-                    lightboxImg.alt = data.alt;
-                }
-                document.querySelectorAll('[data-lightbox-switch]').forEach((btn) => {
-                    const isMatch = btn.dataset.lightboxSwitch === activePlatformKey;
-                    btn.classList.toggle('is-active', isMatch);
-                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            try {
+                const response = await fetch('/api/cv-download', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: enteredPassword })
                 });
-                platformDialog.close();
-                if (typeof imageLightbox.showModal === 'function') {
-                    imageLightbox.showModal();
-                }
-            });
-        }
 
-        if (platformModalInquireBtn) {
-            platformModalInquireBtn.addEventListener('click', () => {
-                const data = PLATFORM_MODAL_DATA[activePlatformKey] || PLATFORM_MODAL_DATA.linexa;
-                platformDialog.close();
-                if (contactTopicSelect) {
-                    contactTopicSelect.value = data.topicValue;
-                }
-                const contactSection = document.getElementById('contact');
-                if (contactSection) {
-                    contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                window.setTimeout(() => {
-                    const nameInput = document.getElementById('contact-name');
-                    if (nameInput) nameInput.focus();
-                }, 420);
-            });
-        }
+                const contentType = response.headers.get('content-type') || '';
 
-        platformDialog.querySelectorAll('[data-platform-modal-close]').forEach((btn) => {
-            btn.addEventListener('click', () => platformDialog.close());
-        });
+                if (!response.ok || !contentType.includes('application/pdf')) {
+                    const errData = await response.json().catch(() => ({}));
+                    setCvDownloadStatus(
+                        'is-error',
+                        errData.error || 'Incorrect password. CV download remains locked.'
+                    );
+                    if (cvPasswordInput) {
+                        cvPasswordInput.focus();
+                        cvPasswordInput.select();
+                    }
+                    return;
+                }
 
-        platformDialog.addEventListener('click', (event) => {
-            if (event.target === platformDialog) {
-                platformDialog.close();
+                const pdfBlob = await response.blob();
+                const blobUrl = URL.createObjectURL(pdfBlob);
+                const anchor = document.createElement('a');
+                anchor.href = blobUrl;
+                anchor.download = 'Engr-Linden-Andrei-Macarangcat-CV.pdf';
+                document.body.appendChild(anchor);
+                anchor.click();
+                anchor.remove();
+                window.setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+
+                if (cvPasswordInput) cvPasswordInput.value = '';
+                setCvDownloadStatus(
+                    'is-success',
+                    'Authorized. Your Executive CV (PDF) download has started.'
+                );
+            } catch {
+                setCvDownloadStatus(
+                    'is-error',
+                    'Could not verify CV access right now. Please try again.'
+                );
+            } finally {
+                if (cvDownloadSubmit) cvDownloadSubmit.disabled = false;
+                if (cvDownloadSubmitLabel) cvDownloadSubmitLabel.textContent = 'Unlock & Download PDF';
             }
         });
     }
